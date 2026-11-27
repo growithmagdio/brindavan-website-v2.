@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Customer KYC Form",
+    "filename": "Customer-KYC-Form.docx",
+    "fileType": "DOCX",
+    "description": "Corporate onboarding questionnaire used to collect customer and company KYC details."
+  },
+  {
+    "title": "Director Interest Declaration",
+    "filename": "Director-Interest.docx",
+    "fileType": "DOCX",
+    "description": "Section C declaration template for directors' interests in the company and related corporations."
+  },
+  {
+    "title": "Annexure C (ACRA v2.3)",
+    "filename": "Annexure-C-Version-2.3-ACRA.docx",
+    "fileType": "DOCX",
+    "description": "Annexure C individual customer or agent information form aligned to the ACRA process."
+  },
+  {
+    "title": "Account Opening Questionnaire",
+    "filename": "Account-Opening-Questionnaire.docx",
+    "fileType": "DOCX",
+    "description": "Applicant questionnaire used to support corporate bank account opening."
+  },
+  {
+    "title": "Risk Assessment Form",
+    "filename": "Risk-Assessment-Form.docx",
+    "fileType": "DOCX",
+    "description": "Risk assessment worksheet covering service profile and onboarding risk checks."
+  },
+  {
+    "title": "KYC Form (Nominee / CSP)",
+    "filename": "KYC-New.docx",
+    "fileType": "DOCX",
+    "description": "Know Your Client form used when acting as a corporate service provider or nominee."
+  },
+  {
+    "title": "Form 45 - Consent To Act As Director",
+    "filename": "Form-45.docx",
+    "fileType": "DOCX",
+    "description": "Companies Act consent and non-disqualification statement for a proposed director."
+  },
+  {
+    "title": "Enhanced Due Diligence (High Risk)",
+    "filename": "Enhanced-Due-Diligence-High-Risk.docx",
+    "fileType": "DOCX",
+    "description": "Additional enhanced CDD information sheet for higher-risk onboarding cases."
+  }
+]

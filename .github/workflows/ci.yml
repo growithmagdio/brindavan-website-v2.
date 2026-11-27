@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Code Quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: http://localhost:3000
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: dummy-anon-key
+          SUPABASE_SERVICE_ROLE_KEY: dummy-service-role-key
+          GOOGLE_SERVICE_ACCOUNT_EMAIL: dummy@example.com
+          GOOGLE_PRIVATE_KEY: "-----BEGIN PRIVATE KEY-----\nDUMMY\n-----END PRIVATE KEY-----\n"
+          GOOGLE_SHARED_DRIVE_ID: dummy-shared-drive-id
+          GOOGLE_DRIVE_FOLDER_ID: dummy-folder-id
+          RESEND_API_KEY: re_dummy
+          CONTACT_EMAIL_TO: staff@example.com
+          CONTACT_EMAIL_FROM: Brindavan Accounts <onboarding@resend.dev>
+
+  e2e-security:
+    name: E2E Security
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # Use the CLI pinned in package-lock.json (installed by npm ci) instead of
+      # setup-cli "latest": avoids GitHub API rate limits and local/CI version drift.
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx supabase start
+      - run: npm run test:portal:reset-local
+      - run: npm run test:e2e:env
+      - run: npm run test:portal:verify-local
+      - name: Run Playwright E2E suite
+        env:
+          CI: "true"
+        run: |
+          npm run dev -- --hostname 127.0.0.1 --port 3000 > /tmp/brindavan-next.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -sf http://127.0.0.1:3000/portal/login > /dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl -sf http://127.0.0.1:3000/portal/login > /dev/null
+          PLAYWRIGHT_SKIP_WEBSERVER=1 npm run test:e2e:ci -- --project=chromium
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-artifacts
+          path: |
+            output/playwright
+            /tmp/brindavan-next.log

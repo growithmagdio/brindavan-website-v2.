@@ -1,0 +1,209 @@
+{
+  "capturedOn": "2026-10-04",
+  "sources": [
+    "https://brindavanaccounts.com/post-sitemap.xml",
+    "https://brindavanaccounts.com/page-sitemap.xml",
+    "https://brindavanaccounts.com/downloads/",
+    "https://brindavanaccounts.com/category/consultation/"
+  ],
+  "pages": [
+    {
+      "source": "/blog/",
+      "destination": "/blog"
+    },
+    {
+      "source": "/singapore-the-best-country-to-incorporate-a-new-company/",
+      "destination": "/blog/singapore-the-best-country-to-incorporate-a-new-company"
+    },
+    {
+      "source": "/",
+      "destination": "/"
+    },
+    {
+      "source": "/client-portal-login/",
+      "destination": "/portal"
+    },
+    {
+      "source": "/services/",
+      "destination": "/services"
+    },
+    {
+      "source": "/why-customers-prefers-us/",
+      "destination": "/about/why-us"
+    },
+    {
+      "source": "/faq/",
+      "destination": "/resources/faq"
+    },
+    {
+      "source": "/downloads/",
+      "destination": "/resources/downloads"
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/contact"
+    },
+    {
+      "source": "/invoice/",
+      "destination": "/portal"
+    },
+    {
+      "source": "/projects/",
+      "destination": "/portal"
+    },
+    {
+      "source": "/thank-you/",
+      "destination": "/contact"
+    },
+    {
+      "source": "/account/",
+      "destination": "/portal"
+    },
+    {
+      "source": "/login/",
+      "destination": "/portal"
+    },
+    {
+      "source": "/compliance-dates/",
+      "destination": "/resources/compliance-dates"
+    },
+    {
+      "source": "/testimonials/",
+      "destination": "/about/testimonials"
+    },
+    {
+      "source": "/clients-verticals-served/",
+      "destination": "/resources/industries-served"
+    },
+    {
+      "source": "/projects-handled/",
+      "destination": "/resources/projects-handled"
+    },
+    {
+      "source": "/services/accounting-bookkeeping/",
+      "destination": "/services/accounting-bookkeeping"
+    },
+    {
+      "source": "/services/advisory/",
+      "destination": "/services/advisory"
+    },
+    {
+      "source": "/services/audit-co-ordination/",
+      "destination": "/services/audit-co-ordination"
+    },
+    {
+      "source": "/services/company-incorporation/",
+      "destination": "/services/company-incorporation"
+    },
+    {
+      "source": "/services/compliance/",
+      "destination": "/services/compliance"
+    },
+    {
+      "source": "/services/corporate-secretary/",
+      "destination": "/services/corporate-secretary"
+    },
+    {
+      "source": "/services/errand/",
+      "destination": "/services/errand"
+    },
+    {
+      "source": "/services/nominee-director/",
+      "destination": "/services/nominee-director"
+    },
+    {
+      "source": "/services/outsourced-cfo/",
+      "destination": "/services/outsourced-cfo"
+    },
+    {
+      "source": "/services/payments/",
+      "destination": "/services/payments"
+    },
+    {
+      "source": "/services/payroll/",
+      "destination": "/services/payroll"
+    },
+    {
+      "source": "/services/tax-filing/",
+      "destination": "/services/tax-filing"
+    },
+    {
+      "source": "/about-us/",
+      "destination": "/about"
+    },
+    {
+      "source": "/about-our-director/",
+      "destination": "/about/director"
+    },
+    {
+      "source": "/document/enhanced-due-diligence-high-risk/",
+      "destination": "/resources/downloads"
+    },
+    {
+      "source": "/document/form-45/",
+      "destination": "/resources/downloads"
+    },
+    {
+      "source": "/document/kyc-new/",
+      "destination": "/resources/downloads"
+    },
+    {
+      "source": "/document/risk-assessment-form/",
+      "destination": "/resources/downloads"
+    },
+    {
+      "source": "/document/account-opening-questionnaire/",
+      "destination": "/resources/downloads"
+    },
+    {
+      "source": "/document/annexure-c-version-2-3-acra/",
+      "destination": "/resources/downloads"
+    },
+    {
+      "source": "/document/dirctor-interest/",
+      "destination": "/resources/downloads"
+    },
+    {
+      "source": "/document/customer-kyc-form/",
+      "destination": "/resources/downloads"
+    },
+    {
+      "source": "/category/consultation/",
+      "destination": "/blog"
+    }
+  ],
+  "downloads": [
+    {
+      "source": "/wp-content/uploads/Enhanced-Due-Diligence-HIgh-Risk.docx",
+      "destination": "/downloads/Enhanced-Due-Diligence-High-Risk.docx"
+    },
+    {
+      "source": "/wp-content/uploads/Form-45.docx",
+      "destination": "/downloads/Form-45.docx"
+    },
+    {
+      "source": "/wp-content/uploads/KYC-New.docx",
+      "destination": "/downloads/KYC-New.docx"
+    },
+    {
+      "source": "/wp-content/uploads/risk-assessment-form.docx",
+      "destination": "/downloads/Risk-Assessment-Form.docx"
+    },
+    {
+      "source": "/wp-content/uploads/Account-Opening-Questionnaire.docx",
+      "destination": "/downloads/Account-Opening-Questionnaire.docx"
+    },
+    {
+      "source": "/wp-content/uploads/Annexure-C-Version-2.3-ACRA.docx",
+      "destination": "/downloads/Annexure-C-Version-2.3-ACRA.docx"
+    },
+    {
+      "source": "/wp-content/uploads/Dirctor-Interest.docx",
+      "destination": "/downloads/Director-Interest.docx"
+    },
+    {
+      "source": "/wp-content/uploads/Customer-KYC-Form.docx",
+      "destination": "/downloads/Customer-KYC-Form.docx"
+    }
+  ]
+}
