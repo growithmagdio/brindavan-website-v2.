@@ -38,7 +38,7 @@ const CATEGORY = [
  * stage, then the three problem cards follow.
  */
 export function ProblemSection() {
-  const headingStyle = { fontSize: "clamp(2rem, 4.4vw, 4rem)", lineHeight: 1, letterSpacing: 0 } as const;
+  const headingStyle = { fontSize: "clamp(1.8rem, min(4.4vw, 7svh), 4rem)", lineHeight: 1, letterSpacing: 0 } as const;
   const filmRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
 
@@ -60,7 +60,7 @@ export function ProblemSection() {
   return (
     <>
       <section ref={ref} className="relative h-[230svh] bg-white">
-        <div className="sticky top-0 flex h-[100svh] flex-col items-center overflow-hidden px-6 pb-24 pt-[110px]">
+        <div className="sticky top-0 flex h-[100svh] flex-col items-center overflow-hidden px-6 pb-[96px] pt-[100px]">
           <div ref={textRef} className="relative z-[2] max-w-[1000px] text-center will-change-transform">
             <ScrubWords as="h2" dim={0.16} className="font-sans font-medium text-ink" style={headingStyle} segments={[{ text: "Running a business in Singapore" }]} />
             <ScrubWords
@@ -71,12 +71,15 @@ export function ProblemSection() {
               segments={[{ text: "shouldn't mean drowning", emphasis: true }, { text: "in paperwork" }]}
             />
           </div>
-          <div
-            ref={filmRef}
-            className="relative mt-8 aspect-[4/3] max-h-[62svh] overflow-hidden will-change-[width] md:aspect-[16/9]"
-            style={{ width: "38vw", minWidth: 260, borderRadius: 24, boxShadow: "rgba(120,88,192,0.18) 0px 24px 60px 0px" }}
-          >
-            <LoopVideo src="/media/tile-pedestals" poster="/media/tile-pedestals-1600.webp" className="absolute inset-0 h-full w-full" />
+          {/* The film takes whatever height is left between the statement and the nav, so it is never cut off. */}
+          <div className="mt-8 flex min-h-0 w-full flex-1 justify-center short:mt-5">
+            <div
+              ref={filmRef}
+              className="relative aspect-[4/3] max-h-full self-start overflow-hidden will-change-[width] md:aspect-[16/9]"
+              style={{ width: "38vw", minWidth: 260, borderRadius: 24, boxShadow: "rgba(120,88,192,0.18) 0px 24px 60px 0px" }}
+            >
+              <LoopVideo src="/media/tile-pedestals" poster="/media/tile-pedestals-1600.webp" className="absolute inset-0 h-full w-full" />
+            </div>
           </div>
         </div>
       </section>

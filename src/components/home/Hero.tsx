@@ -55,7 +55,7 @@ export function Hero() {
                 </p>
                 <h1
                   className="mt-4 font-sans font-medium text-white"
-                  style={{ fontSize: "clamp(3rem, 7.6vw, 7.4rem)", lineHeight: 0.92, letterSpacing: 0 }}
+                  style={{ fontSize: "clamp(2.8rem, min(7.6vw, 13.5svh), 7.4rem)", lineHeight: 0.92, letterSpacing: 0 }}
                 >
                   <span className="line-mask">
                     <span style={d(80)}>

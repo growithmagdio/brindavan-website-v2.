@@ -11,6 +11,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      screens: {
+        // Short laptop windows (e.g. 1366x640): pinned stages tighten so nothing is clipped.
+        short: { raw: "(min-width: 768px) and (max-height: 780px)" },
+      },
       colors: {
         canvas: token("canvas"),
         surface: { DEFAULT: token("surface"), 2: token("surface-2"), 3: token("surface-3") },

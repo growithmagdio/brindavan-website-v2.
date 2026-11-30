@@ -139,35 +139,35 @@ export function ServicesGrid() {
 
   return (
     <section ref={sectionRef} className="relative bg-white" style={{ height: "300vh" }}>
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pb-[88px] pt-[84px]">
         <div
           ref={panelRef}
           aria-hidden
           className="absolute inset-0 origin-bottom will-change-transform"
           style={{ background: "linear-gradient(160deg, #8A68D2 0%, #7858C0 45%, #6747B3 100%)" }}
         />
-        <div className="relative mx-auto mb-10 flex w-full max-w-page flex-col gap-6 px-6 md:mb-14 md:flex-row md:items-end md:justify-between">
-          <h2 className="max-w-[760px] font-sans font-medium text-white" style={{ fontSize: "clamp(2.4rem, 5.4vw, 4.5rem)", lineHeight: 1 }}>
+        <div className="relative mx-auto mb-6 flex w-full max-w-page flex-col gap-6 px-6 md:mb-14 md:flex-row md:items-end md:justify-between short:mb-6">
+          <h2 className="max-w-[760px] font-sans font-medium text-white" style={{ fontSize: "clamp(2rem, min(5.4vw, 7.5svh), 4.5rem)", lineHeight: 1 }}>
             {HOME_SERVICES.titlePrefix}{" "}
             <em className="font-serif not-italic" style={{ color: "#F6C6F2" }}>{HOME_SERVICES.titleEmphasis}</em>
           </h2>
-          <p className="max-w-[380px] font-sans text-[16px] leading-[1.5] tracking-[0.01em] text-white/80">{HOME_SERVICES.description}</p>
+          <p className="max-w-[380px] font-sans text-[16px] leading-[1.5] tracking-[0.01em] text-white/80 short:text-[15px]">{HOME_SERVICES.description}</p>
         </div>
 
         <div ref={trackRef} className="relative flex w-max gap-4 px-6 will-change-transform md:gap-5 md:pl-[max(24px,calc((100vw-1200px)/2))]">
           {serviceCards.map((s, i) => (
             <div key={s.service.slug} data-card className="w-[78vw] shrink-0 sm:w-[360px] md:w-[400px]" style={{ transformStyle: "preserve-3d" }}>
               <TiltCard className="card-lift h-full overflow-hidden" max={5}>
-                <Link href={`/services/${s.service.slug}`} className="group flex h-full min-h-[400px] flex-col p-7 no-underline md:min-h-[440px] md:p-9">
+                <Link href={`/services/${s.service.slug}`} className="group flex h-full min-h-[300px] flex-col p-6 md:p-7 no-underline md:min-h-[440px] md:p-9 short:min-h-0 short:p-6">
                   <div className="flex items-start justify-between">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-linen text-signal-ink transition-transform duration-500 group-hover:scale-110">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-linen text-signal-ink transition-transform duration-500 group-hover:scale-110 short:h-11 short:w-11">
                       {s.icon}
                     </div>
                     <span className="tnum font-sans text-[14px] font-medium tracking-[0.03em] text-ash">{String(i + 1).padStart(2, "0")}</span>
                   </div>
-                  <h3 className="mt-auto font-sans text-[clamp(1.75rem,2.4vw,2.06rem)] font-medium leading-[1.12] text-ink">{s.service.title}</h3>
-                  <p className="mt-4 font-sans text-[15px] leading-[1.5] tracking-[0.01em] text-ink-soft">{s.service.shortDescription}</p>
-                  <span className="link-arrow mt-7">
+                  <h3 className="mt-auto pt-6 font-sans text-[clamp(1.5rem,2.4vw,2.06rem)] font-medium leading-[1.12] text-ink short:pt-6 short:text-[1.5rem]">{s.service.title}</h3>
+                  <p className="mt-4 font-sans text-[15px] leading-[1.5] tracking-[0.01em] text-ink-soft short:mt-3 short:text-[14px]">{s.service.shortDescription}</p>
+                  <span className="link-arrow mt-7 short:mt-5">
                     Explore service
                     <Arrow />
                   </span>
@@ -178,7 +178,7 @@ export function ServicesGrid() {
           <div data-card className="flex w-[78vw] shrink-0 sm:w-[360px] md:w-[400px]">
             <Link
               href={HOME_SERVICES.cta.href}
-              className="group flex min-h-[400px] w-full flex-col justify-between rounded-card bg-white/10 p-7 text-white no-underline backdrop-blur-xl transition-colors duration-500 hover:bg-white/20 md:min-h-[440px] md:p-9"
+              className="group flex min-h-[300px] w-full flex-col justify-between rounded-card bg-white/10 p-7 text-white no-underline backdrop-blur-xl transition-colors duration-500 hover:bg-white/20 md:min-h-[440px] md:p-9 short:min-h-0 short:p-6"
               style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.35)" }}
             >
               <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/15">
@@ -189,7 +189,7 @@ export function ServicesGrid() {
           </div>
         </div>
 
-        <div className="relative mx-auto mt-10 h-px w-full max-w-page bg-white/25 md:mt-14">
+        <div className="relative mx-auto mt-6 h-px w-full max-w-page bg-white/25 md:mt-14 short:mt-6">
           <div ref={progressRef} className="h-px origin-left bg-white" style={{ transform: "scaleX(0)" }} />
         </div>
       </div>

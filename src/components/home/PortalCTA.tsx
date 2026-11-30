@@ -27,7 +27,8 @@ function PortalPhone({ screenRef, barRefs }: { screenRef: React.RefObject<HTMLDi
       aria-hidden
       className="relative mx-auto"
       style={{
-        width: "clamp(230px, 22vw, 300px)",
+        // Never taller than the stage: height = width × 620/300.
+        width: "min(clamp(230px, 22vw, 300px), calc((100svh - 150px) * 0.484))",
         aspectRatio: "300 / 620",
         borderRadius: "clamp(36px, 3.4vw, 48px)",
         padding: 10,
@@ -116,14 +117,14 @@ export function PortalCTA() {
         />
         <div aria-hidden className="absolute inset-0 bg-[rgba(34,17,61,0.55)] lg:hidden" />
 
-        <div className="relative z-[2] mx-auto grid h-full max-w-page items-center gap-8 px-6 pb-24 pt-24 lg:grid-cols-[1fr_1fr]">
+        <div className="relative z-[2] mx-auto grid h-full max-w-page items-center gap-8 px-6 pb-[96px] pt-[92px] lg:grid-cols-[1fr_1fr]">
           <div ref={copyRef} className="max-w-[520px] text-white">
             <p className="font-sans text-[14px] font-medium tracking-[0.03em] text-white/80">{HOME_DOCUMENT_FLOW.eyebrow}</p>
-            <h2 className="mt-5 font-sans font-medium" style={{ fontSize: "clamp(2.5rem, 5.6vw, 5.2rem)", lineHeight: 0.95 }}>
+            <h2 className="mt-5 font-sans font-medium short:mt-3" style={{ fontSize: "clamp(2.2rem, min(5.6vw, 8.6svh), 5.2rem)", lineHeight: 0.95 }}>
               {HOME_DOCUMENT_FLOW.titlePrefix} <em className="font-serif not-italic" style={{ color: "#F6C6F2" }}>{HOME_DOCUMENT_FLOW.titleEmphasis}</em>
             </h2>
-            <p className="mt-6 font-sans text-[16px] leading-[1.5] tracking-[0.01em] text-white/80">{HOME_DOCUMENT_FLOW.description}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <p className="mt-6 font-sans text-[16px] leading-[1.5] tracking-[0.01em] text-white/80 short:mt-4 short:text-[15px]">{HOME_DOCUMENT_FLOW.description}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-3 short:mt-5">
               <Link href={HOME_DOCUMENT_FLOW.primaryCta.href} className="cta-light">
                 {HOME_DOCUMENT_FLOW.primaryCta.label}
               </Link>

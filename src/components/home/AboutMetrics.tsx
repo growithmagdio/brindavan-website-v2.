@@ -49,7 +49,7 @@ export function AboutMetrics() {
           <p className="eyebrow">{HOME_ABOUT.eyebrow}</p>
           <h2
             className="text-gradient-brand mt-6 max-w-[1100px] font-sans font-medium"
-            style={{ fontSize: "clamp(3.2rem, 9.6vw, 9.4rem)", lineHeight: 0.92 }}
+            style={{ fontSize: "clamp(2.8rem, min(9.6vw, 15svh), 9.4rem)", lineHeight: 0.92 }}
           >
             {HOME_ABOUT.titlePrefix} <em className="whitespace-nowrap font-serif not-italic">{HOME_ABOUT.titleEmphasis}</em> {HOME_ABOUT.titleSuffix}
           </h2>

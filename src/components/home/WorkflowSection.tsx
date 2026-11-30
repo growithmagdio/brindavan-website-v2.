@@ -63,7 +63,7 @@ export function WorkflowSection() {
         </div>
 
         <div className="relative flex flex-1 items-center justify-center">
-          <div className="relative h-[clamp(96px,14vw,190px)] w-full overflow-visible">
+          <div className="relative h-[clamp(96px,min(14vw,26svh),190px)] w-full overflow-visible">
             <div ref={listRef} className="absolute inset-x-0 top-0 will-change-transform">
               {STEPS.map((s, i) => (
                 <div
@@ -71,8 +71,8 @@ export function WorkflowSection() {
                   ref={(el) => {
                     rowRefs.current[i] = el;
                   }}
-                  className="flex h-[clamp(96px,14vw,190px)] items-center justify-center gap-[0.25em] will-change-transform"
-                  style={{ color: TONES[i], fontSize: "clamp(3.4rem, 11vw, 10rem)" }}
+                  className="flex h-[clamp(96px,min(14vw,26svh),190px)] items-center justify-center gap-[0.25em] will-change-transform"
+                  style={{ color: TONES[i], fontSize: "clamp(3.4rem, min(11vw, 20svh), 10rem)" }}
                 >
                   <span
                     aria-hidden
