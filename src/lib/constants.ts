@@ -1,22 +1,24 @@
-// Visual tokens only — "editorial fintech on warm marble" (Jeton reference).
-// Signal orange is the single chromatic voice; ink roast is the body colour.
+// Visual tokens only — Jeton-style editorial system in the Brindavan logo colours:
+// violet (#7858C0) leads, orchid (#D060D0) accents, deep plum is the body colour.
 export const BRAND = {
-  accent: "#D42C13",
-  accentLight: "#F73B20",
-  accentBg: "#FDEDEA",
-  accentBorder: "#E7DCDB",
-  dark: "#360802",
-  muted: "#7A5A55",
+  accent: "#6747B3",
+  accentLight: "#7858C0",
+  accentBg: "#F4EEFC",
+  accentBorder: "#E5DCF1",
+  dark: "#22113D",
+  muted: "#64567A",
   lightBg: "#FFFFFF",
   white: "#FFFFFF",
-  signal: "#F73B20",
-  ink: "#360802",
-  sand: "#E7DCDB",
-  linen: "#FDEDEA",
+  signal: "#7858C0",
+  ink: "#22113D",
+  sand: "#E5DCF1",
+  linen: "#F4EEFC",
   ash: "#ABABAB",
-  coral: "#FB2D54",
-  cobalt: "#477EE9",
-  emerald: "#34C771",
+  coral: "#D060D0",
+  cobalt: "#5B6CE0",
+  emerald: "#7858C0",
+  orchid: "#D060D0",
+  plum: "#22113D",
 } as const;
 
 export const CONTACT = {

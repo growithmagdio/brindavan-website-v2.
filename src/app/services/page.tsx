@@ -51,7 +51,7 @@ export default function ServicesPage() {
                   href={`/services/${service.slug}`}
                   className="surface-card card-lift group block h-full"
                   style={{
-                    background: index % 4 === 0 ? "rgba(247,59,32,0.05)" : BRAND.white,
+                    background: index % 4 === 0 ? "rgba(120, 88, 192,0.05)" : BRAND.white,
                     textDecoration: "none",
                   }}
                 >

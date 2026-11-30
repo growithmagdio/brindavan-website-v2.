@@ -47,7 +47,7 @@ export default function ContactPage() {
               />
             </div>
 
-            <div className="rounded-card bg-[rgba(247,59,32,0.05)] p-8">
+            <div className="rounded-card bg-[rgba(120, 88, 192,0.05)] p-8">
               <h2 className="font-sans text-xl font-semibold text-brand-dark">Office Details</h2>
               <div className="mt-6 space-y-5 font-sans text-sm leading-7 text-brand-muted">
                 <div>

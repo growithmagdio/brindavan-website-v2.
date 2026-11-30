@@ -54,7 +54,7 @@ export default async function ServiceDetailPage(props: ServiceDetailPageProps) {
           overflow: "hidden",
         }}
       >
-        <DotGrid opacity={0.34} color="#E7DCDB" size={30} />
+        <DotGrid opacity={0.34} color="#E5DCF1" size={30} />
         <div aria-hidden className="hero-orb right-[-10%] top-[6%] h-[420px] w-[420px] md:h-[620px] md:w-[620px]" />
         <div style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1 }}>
           <p className="eyebrow enter">Services</p>
@@ -105,7 +105,7 @@ export default async function ServiceDetailPage(props: ServiceDetailPageProps) {
           <ScrollReveal delay={0.08} stiff={72} damp={11}>
             <div
               style={{
-                background: "rgba(247,59,32,0.05)",
+                background: "rgba(120, 88, 192,0.05)",
                 borderRadius: 16,
                 padding: 32,
               }}

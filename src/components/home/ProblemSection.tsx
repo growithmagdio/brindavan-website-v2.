@@ -1,6 +1,9 @@
 "use client";
 
+import { useCallback, useRef } from "react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { LoopVideo } from "@/components/ui/LoopVideo";
+import { useStickyProgress } from "@/hooks/useStickyProgress";
 import { ScrubWords } from "@/components/ui/ScrubWords";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { BRAND } from "@/lib/constants";
@@ -24,29 +27,62 @@ const icons = [
 
 // Category-coded cards: the only place secondary accents appear (coral / cobalt / emerald).
 const CATEGORY = [
-  { color: BRAND.coral, wash: "rgba(251,45,84,0.07)" },
-  { color: BRAND.cobalt, wash: "rgba(71,126,233,0.08)" },
-  { color: BRAND.emerald, wash: "rgba(52,199,113,0.1)" },
+  { color: BRAND.orchid, wash: "rgba(208,96,208,0.09)" },
+  { color: BRAND.cobalt, wash: "rgba(91,108,224,0.08)" },
+  { color: BRAND.signal, wash: "rgba(120,88,192,0.09)" },
 ];
 
+/**
+ * Jeton "Contactless payments? Sure." moment: the statement lights up word by
+ * word while the Higgsfield tile film grows from a small frame to fill the
+ * stage, then the three problem cards follow.
+ */
 export function ProblemSection() {
-  const headingStyle = { fontSize: "clamp(2.75rem, 7.4vw, 6.625rem)", lineHeight: 0.95, letterSpacing: 0 } as const;
+  const headingStyle = { fontSize: "clamp(2rem, 4.4vw, 4rem)", lineHeight: 1, letterSpacing: 0 } as const;
+  const filmRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+
+  const ref = useStickyProgress<HTMLElement>(
+    useCallback((p: number) => {
+      const k = Math.min(1, Math.max(0, (p - 0.15) / 0.65));
+      const e = k * k * (3 - 2 * k);
+      if (filmRef.current) {
+        filmRef.current.style.width = `calc(${38 + e * 58}vw)`;
+        filmRef.current.style.borderRadius = `${24 - e * 8}px`;
+      }
+      if (textRef.current) {
+        textRef.current.style.transform = `translate3d(0, ${-e * 40}px, 0)`;
+        textRef.current.style.opacity = String(1 - Math.max(0, (p - 0.55) / 0.3) * 0.9);
+      }
+    }, []),
+  );
 
   return (
-    <section className="relative overflow-hidden bg-white px-6 py-[100px] md:py-[160px]">
-      <div className="relative z-[1] mx-auto max-w-page">
-        <div className="max-w-[1120px]">
-          <ScrubWords as="h2" dim={0.14} className="font-sans font-medium text-ink" style={headingStyle} segments={[{ text: "Running a business in Singapore" }]} />
-          <ScrubWords
-            as="h2"
-            dim={0.14}
-            className="font-sans font-medium text-ink"
-            style={headingStyle}
-            segments={[{ text: "shouldn't mean drowning", emphasis: true }, { text: "in paperwork" }]}
-          />
+    <>
+      <section ref={ref} className="relative h-[230svh] bg-white">
+        <div className="sticky top-0 flex h-[100svh] flex-col items-center overflow-hidden px-6 pb-24 pt-[110px]">
+          <div ref={textRef} className="relative z-[2] max-w-[1000px] text-center will-change-transform">
+            <ScrubWords as="h2" dim={0.16} className="font-sans font-medium text-ink" style={headingStyle} segments={[{ text: "Running a business in Singapore" }]} />
+            <ScrubWords
+              as="h2"
+              dim={0.16}
+              className="font-sans font-medium text-ink"
+              style={headingStyle}
+              segments={[{ text: "shouldn't mean drowning", emphasis: true }, { text: "in paperwork" }]}
+            />
+          </div>
+          <div
+            ref={filmRef}
+            className="relative mt-8 aspect-[4/3] max-h-[62svh] overflow-hidden will-change-[width] md:aspect-[16/9]"
+            style={{ width: "38vw", minWidth: 260, borderRadius: 24, boxShadow: "rgba(120,88,192,0.18) 0px 24px 60px 0px" }}
+          >
+            <LoopVideo src="/media/tile-pedestals" poster="/media/tile-pedestals-1600.webp" className="absolute inset-0 h-full w-full" />
+          </div>
         </div>
+      </section>
 
-        <div className="mt-20 grid gap-4 md:grid-cols-3">
+      <section className="relative bg-white px-6 pb-[100px] md:pb-[160px]">
+        <div className="mx-auto grid max-w-page gap-4 md:grid-cols-3">
           {HOME_PROBLEMS.map((item, i) => (
             <ScrollReveal key={i} dir="flip" delay={i * 0.12} stiff={58} damp={11} style={{ height: "100%" }}>
               <TiltCard className="overflow-hidden rounded-card" style={{ background: CATEGORY[i % 3].wash }} max={6}>
@@ -64,7 +100,7 @@ export function ProblemSection() {
             </ScrollReveal>
           ))}
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

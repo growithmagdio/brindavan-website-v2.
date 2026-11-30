@@ -4,22 +4,19 @@
 
 @layer base {
   :root {
-    /* ── Public site: "Editorial fintech on warm marble" (Jeton reference) ── */
-    --color-signal-orange: #f73b20;
-    --color-brand-orange-tint: #f84d35;
-    --color-signal-ink: #d42c13; /* signal orange tuned for small text / button fills (≥4.5:1 on white) */
-    --color-ink-roast: #360802;
-    --color-ink-soft: #7a5a55; /* warm secondary text (5.9:1 on white) */
+    /* ── Public site: Jeton-style editorial system, recoloured to the Brindavan logo
+       (violet "BRINDAVAN" #7858C0 + orchid "ACCOUNTS" #D060D0, deep plum ink). ── */
+    --color-brand-violet: #7858c0;
+    --color-brand-orchid: #d060d0;
+    --color-violet-ink: #6747b3; /* brand violet tuned for small text / button fills (≥4.5:1 on white) */
+    --color-ink-plum: #22113D;
+    --color-ink-soft: #64567a; /* muted plum secondary text (6.6:1 on white) */
+    --color-pink-wash: #fbeaf8;
     --color-paper-white: #ffffff;
     --color-ash-grey: #ababab;
-    --color-sand-wash: #e7dcdb;
-    --color-linen-blush: #fdedea;
-    --color-citrus-wash: #f5ffbb;
-    --color-mint-wash: #bcffbb;
-    --color-coral-red: #fb2d54;
-    --color-cobalt-blue: #477ee9;
-    --color-emerald-green: #34c771;
-    --shadow-lg: rgba(247, 59, 32, 0.1) 0px 8px 24px 0px, rgba(247, 59, 32, 0.05) 0px 2px 8px 0px;
+    --color-line: #e5dcf1;
+    --color-lilac-wash: #f4eefc;
+    --shadow-lg: rgba(120, 88, 192, 0.1) 0px 8px 24px 0px, rgba(120, 88, 192, 0.05) 0px 2px 8px 0px;
     --shadow-md: rgba(0, 0, 0, 0.05) 0px -4px 16px 0px;
     --radius-nav: 84px;
     --radius-cards: 16px;
@@ -28,17 +25,17 @@
     --radius-buttons: 12px;
     --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 
-    --brand-accent: #d42c13;
-    --brand-accent-light: #f73b20;
-    --brand-accent-dark: #a8200c;
-    --brand-accent-bg: #fdedea;
-    --brand-accent-border: #e7dcdb;
+    --brand-accent: #6747b3;
+    --brand-accent-light: #7858c0;
+    --brand-accent-dark: #4e3290;
+    --brand-accent-bg: #f4eefc;
+    --brand-accent-border: #e5dcf1;
     --surface-base: #ffffff;
     --surface-card: #ffffff;
-    --ink: #360802;
-    --ink-muted: #7a5a55;
-    --ink-soft: #9a7f7a;
-    --border-soft: #e7dcdb;
+    --ink: #22113D;
+    --ink-muted: #64567a;
+    --ink-soft: #8c80a3;
+    --border-soft: #e5dcf1;
 
     /* ── Design tokens (RGB channels so Tailwind alpha modifiers work) ──
        Light is the default everywhere; `.dark` is only ever applied to the
@@ -165,8 +162,8 @@
   }
 
   ::selection {
-    background: rgba(247, 59, 32, 0.18);
-    color: #360802;
+    background: rgba(120, 88, 192, 0.18);
+    color: #22113D;
   }
 }
 
@@ -194,7 +191,7 @@
     font-weight: 500;
     letter-spacing: 0.03em;
     text-transform: none;
-    color: var(--color-ink-roast);
+    color: var(--color-ink-plum);
   }
 
   .eyebrow::before {
@@ -202,7 +199,7 @@
     width: 8px;
     height: 8px;
     border-radius: 9999px;
-    background: var(--color-signal-orange);
+    background: var(--color-brand-violet);
     flex: none;
   }
 
@@ -212,7 +209,7 @@
     font-weight: 500;
     line-height: 1;
     letter-spacing: 0.005em;
-    color: var(--color-ink-roast);
+    color: var(--color-ink-plum);
   }
 
   .section-copy {
@@ -246,25 +243,25 @@
   }
 
   .cta-primary {
-    background: var(--color-signal-ink);
+    background: var(--color-violet-ink);
     color: #fff;
   }
 
   .cta-primary:hover {
-    background: var(--color-signal-orange);
+    background: var(--color-brand-violet);
     box-shadow: var(--shadow-lg);
     transform: translateY(-2px);
   }
 
   .cta-secondary {
     background: transparent;
-    color: var(--color-ink-roast);
-    box-shadow: inset 0 0 0 1px var(--color-sand-wash);
+    color: var(--color-ink-plum);
+    box-shadow: inset 0 0 0 1px var(--color-line);
   }
 
   .cta-secondary:hover {
-    color: var(--color-signal-ink);
-    box-shadow: inset 0 0 0 1px var(--color-signal-orange);
+    color: var(--color-violet-ink);
+    box-shadow: inset 0 0 0 1px var(--color-brand-violet);
   }
 
   /* Ghost text link with arrow (Jeton "Get Started →"). */
@@ -276,7 +273,7 @@
     font-size: 0.9375rem;
     font-weight: 500;
     letter-spacing: 0.03em;
-    color: var(--color-signal-ink);
+    color: var(--color-violet-ink);
     text-decoration: none;
   }
 
@@ -307,7 +304,7 @@
 
   .card-tint {
     border-radius: var(--radius-cards);
-    background: rgba(247, 59, 32, 0.05);
+    background: rgba(120, 88, 192, 0.05);
   }
 
   .card-lift {
@@ -337,13 +334,13 @@
     display: inline-flex;
     align-items: center;
     border-radius: 9999px;
-    background: var(--color-linen-blush);
+    background: var(--color-lilac-wash);
     padding: 0.45rem 0.95rem;
     font-family: var(--font-manrope), sans-serif;
     font-size: 0.8125rem;
     font-weight: 500;
     letter-spacing: 0.03em;
-    color: var(--color-signal-ink);
+    color: var(--color-violet-ink);
   }
 
   /* Editorial display type: 500 weight, tight 0.9–1.0 leading. */
@@ -395,8 +392,12 @@
     letter-spacing: inherit;
   }
 
+  /* Logo gradient: violet → orchid, as in the BRINDAVAN / ACCOUNTS wordmark. */
   .text-gradient-brand {
-    color: var(--color-signal-orange);
+    background: linear-gradient(95deg, #7858c0 0%, #a35cc9 45%, #d060d0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   .tnum {
@@ -503,10 +504,10 @@
 @keyframes pulse-dot {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(247, 59, 32, 0.45);
+    box-shadow: 0 0 0 0 rgba(120, 88, 192, 0.45);
   }
   60% {
-    box-shadow: 0 0 0 10px rgba(247, 59, 32, 0);
+    box-shadow: 0 0 0 10px rgba(120, 88, 192, 0);
   }
 }
 
@@ -519,7 +520,7 @@
   height: 4px;
   margin-left: -2px;
   border-radius: 9999px;
-  background: var(--color-brand-orange-tint);
+  background: var(--color-brand-orchid);
 }
 
 /* Public site stays within 400/450/500 — hierarchy through size, never bold. */
@@ -533,8 +534,8 @@ body:not(:has(.portal-root)) :is(.font-semibold, .font-bold, .font-extrabold) {
   pointer-events: none;
   border-radius: 9999px;
   background:
-    radial-gradient(circle at 35% 35%, rgba(248, 77, 53, 0.32), transparent 55%),
-    radial-gradient(circle at 70% 65%, rgba(245, 255, 187, 0.7), transparent 60%);
+    radial-gradient(circle at 35% 35%, rgba(208, 96, 208, 0.32), transparent 55%),
+    radial-gradient(circle at 70% 65%, rgba(251, 214, 246, 0.7), transparent 60%);
   filter: blur(60px);
   animation: orb-breathe 9s ease-in-out infinite;
 }
@@ -564,4 +565,47 @@ body:not(:has(.portal-root)) :is(.font-semibold, .font-bold, .font-extrabold) {
 
 .hud-swap {
   animation: hud-swap 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Buttons on film / colour stages (Jeton: white primary + glass secondary). */
+.cta-light,
+.cta-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-buttons);
+  padding: 0.9rem 1.3rem;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    transform 0.5s var(--ease-out-quint),
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.cta-light {
+  background: #fff;
+  color: var(--color-violet-ink);
+}
+
+.cta-light:hover {
+  transform: translateY(-2px);
+  color: var(--color-ink-plum);
+}
+
+.cta-glass {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.cta-glass:hover {
+  background: rgba(255, 255, 255, 0.24);
 }

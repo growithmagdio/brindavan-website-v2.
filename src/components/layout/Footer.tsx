@@ -17,7 +17,7 @@ export function Footer() {
   return (
     <footer
       className="font-sans"
-      style={{ background: BRAND.white, padding: "0 14px 14px" }}
+      style={{ background: BRAND.white, padding: "0 14px 92px" }}
     >
       <div style={{ maxWidth: 1232, margin: "0 auto", background: BRAND.linen, borderRadius: 24, padding: "72px clamp(24px,5vw,64px) 32px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 40, marginBottom: 48 }}>

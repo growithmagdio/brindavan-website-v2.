@@ -1,131 +1,113 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
+import { useCallback, useRef, useState } from "react";
+import { useStickyProgress } from "@/hooks/useStickyProgress";
 import { HOME_WORKFLOW } from "@/data/homepage";
-
-const ParticleConstruct = dynamic(
-  () => import("@/components/three/ParticleConstruct").then((m) => m.ParticleConstruct),
-  { ssr: false },
-);
 
 const STEPS = HOME_WORKFLOW.steps;
 
+// Logo-family colours per step (violet, orchid, periwinkle, deep violet).
+const TONES = ["#7858C0", "#C24FC2", "#5B6CE0", "#5A3BA8"];
+
+const ICONS = [
+  <path key="0" d="M12 5v14M5 12h14" />,
+  <path key="1" d="M4 7h16M4 12h10M4 17h7" />,
+  <path key="2" d="M5 12l4 4 10-10" />,
+  <path key="3" d="M5 19V11M12 19V6M19 19v-9" />,
+];
+
 /**
- * Pinned scroll story: as the visitor scrolls, the particle construct morphs
- * through one shape per step (idea → organised grid → ledger → rising report)
- * while the 01–04 indicator tracks progress.
+ * Pinned word reel (Jeton "Add · Send · Exchange"): the four steps roll
+ * through the centre of the screen one at a time, each in its own colour with
+ * its description beneath.
  */
 export function WorkflowSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const morphRef = useRef(0);
-  const barRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [active, setActive] = useState(0);
+  const lastActive = useRef(0);
 
-  useEffect(() => {
-    let raf = 0;
-    let last = -1;
-    const update = () => {
-      raf = 0;
-      const el = sectionRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const span = Math.max(1, rect.height - window.innerHeight);
-      const p = Math.min(1, Math.max(0, -rect.top / span));
-      // Dwell on each shape: hold for the first ~45% of each segment, then morph.
+  const ref = useStickyProgress<HTMLElement>(
+    useCallback((p: number) => {
       const n = STEPS.length - 1;
-      const f = p * n;
-      const i = Math.min(n - 1, Math.floor(f));
-      const frac = Math.min(1, Math.max(0, (f - i - 0.35) / 0.55));
-      morphRef.current = (i + frac * frac * (3 - 2 * frac)) / n;
-      const idx = Math.min(STEPS.length - 1, Math.round(morphRef.current * n));
-      if (idx !== last) {
-        last = idx;
+      // Dwell on each word, then roll to the next.
+      const raw = p * n;
+      const i = Math.min(n - 1, Math.floor(raw));
+      const frac = Math.min(1, Math.max(0, (raw - i - 0.3) / 0.5));
+      const f = i + frac * frac * (3 - 2 * frac);
+      const row = rowRefs.current[0]?.offsetHeight ?? 160;
+      if (listRef.current) listRef.current.style.transform = `translate3d(0, ${-f * row}px, 0)`;
+      rowRefs.current.forEach((el, k) => {
+        if (!el) return;
+        const dist = Math.abs(k - f);
+        el.style.opacity = String(Math.max(0.08, 1 - dist * 0.85));
+        el.style.transform = `perspective(900px) rotateX(${(k - f) * -28}deg) scale(${1 - Math.min(1, dist) * 0.12})`;
+      });
+      const idx = Math.round(f);
+      if (idx !== lastActive.current) {
+        lastActive.current = idx;
         setActive(idx);
       }
-      if (barRef.current) barRef.current.style.transform = `scaleY(${p})`;
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
-  const step = STEPS[active];
+    }, []),
+  );
 
   return (
-    <section ref={sectionRef} className="relative h-[420svh] bg-linen" aria-label={HOME_WORKFLOW.eyebrow}>
-      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden px-6 pb-8 pt-[100px] md:pt-[120px]">
-        <div className="relative mx-auto grid w-full max-w-page flex-1 gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
-          <div className="relative z-[2] flex flex-col">
-            <p className="eyebrow">{HOME_WORKFLOW.eyebrow}</p>
-            <h2 className="mt-5 font-sans font-medium text-ink" style={{ fontSize: "clamp(2.4rem, 5vw, 4.5rem)", lineHeight: 1 }}>
-              {HOME_WORKFLOW.titlePrefix}{" "}
-              <em className="font-serif not-italic text-signal">{HOME_WORKFLOW.titleEmphasis}</em>{" "}
-              {HOME_WORKFLOW.titleSuffix}
-            </h2>
+    <section ref={ref} className="relative h-[400svh] bg-white" aria-label={HOME_WORKFLOW.eyebrow}>
+      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden px-6 pb-28 pt-[96px]">
+        <div className="mx-auto w-full max-w-page">
+          <p className="eyebrow">{HOME_WORKFLOW.eyebrow}</p>
+          <h2 className="mt-4 font-sans text-[clamp(1.5rem,2.6vw,2.06rem)] font-medium leading-[1.15] text-ink">
+            {HOME_WORKFLOW.titlePrefix} <em className="font-serif not-italic text-signal">{HOME_WORKFLOW.titleEmphasis}</em>{" "}
+            {HOME_WORKFLOW.titleSuffix}
+          </h2>
+        </div>
 
-            {/* Scroll indicator 01 – 04 */}
-            <div className="mt-8 flex gap-5 md:mt-12">
-              <div className="relative w-px shrink-0 bg-sand">
-                <div ref={barRef} className="absolute inset-0 origin-top bg-signal" style={{ transform: "scaleY(0)" }} />
-              </div>
-              <ol className="flex-1 space-y-1">
-                {STEPS.map((s, i) => (
-                  <li key={s.num}>
-                    <div
-                      className="flex items-baseline gap-4 py-1.5 transition-colors duration-500 md:py-2"
-                      style={{ color: i === active ? "#360802" : "#ABABAB" }}
-                    >
-                      <span className="tnum font-sans text-[14px] font-medium tracking-[0.03em]" style={{ color: i === active ? "#D42C13" : undefined }}>
-                        {s.num}
-                      </span>
-                      <span className="font-sans font-medium leading-none" style={{ fontSize: "clamp(1.5rem, 2.6vw, 2.06rem)" }}>
-                        {s.title}
-                      </span>
-                    </div>
-                    <div
-                      style={{
-                        display: "grid",
-                        gridTemplateRows: i === active ? "1fr" : "0fr",
-                        opacity: i === active ? 1 : 0,
-                        transition: "grid-template-rows 0.6s cubic-bezier(0.22,1,0.36,1), opacity 0.4s ease",
-                      }}
-                    >
-                      <p className="overflow-hidden pl-[34px] font-sans text-[clamp(15px,1.4vw,18px)] font-medium leading-[1.45] tracking-[0.01em] text-ink-soft">
-                        <span className="block max-w-[420px] pb-3 pt-1">{s.desc}</span>
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+        <div className="relative flex flex-1 items-center justify-center">
+          <div className="relative h-[clamp(96px,14vw,190px)] w-full overflow-visible">
+            <div ref={listRef} className="absolute inset-x-0 top-0 will-change-transform">
+              {STEPS.map((s, i) => (
+                <div
+                  key={s.num}
+                  ref={(el) => {
+                    rowRefs.current[i] = el;
+                  }}
+                  className="flex h-[clamp(96px,14vw,190px)] items-center justify-center gap-[0.25em] will-change-transform"
+                  style={{ color: TONES[i], fontSize: "clamp(3.4rem, 11vw, 10rem)" }}
+                >
+                  <span
+                    aria-hidden
+                    className="flex h-[0.62em] w-[0.62em] shrink-0 items-center justify-center rounded-[0.16em] text-white"
+                    style={{ background: TONES[i] }}
+                  >
+                    <svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      {ICONS[i]}
+                    </svg>
+                  </span>
+                  <span className="font-sans font-medium leading-none">{s.title}</span>
+                </div>
+              ))}
             </div>
-
           </div>
+        </div>
 
-          <div className="relative min-h-[34svh] lg:min-h-0">
-            <ParticleConstruct
-              shapes={["brain", "grid", "ledger", "bars"]}
-              morphRef={morphRef}
-              scale={0.92}
-              motion="sway"
-              className="absolute inset-0"
-            />
-            <div
-              aria-hidden
-              className="tnum pointer-events-none absolute bottom-0 right-0 font-sans font-medium leading-[0.8] text-white"
-              style={{ fontSize: "clamp(6rem, 16vw, 15rem)", WebkitTextStroke: "1.5px rgba(247,59,32,0.35)", color: "transparent" }}
+        <div className="mx-auto grid w-full max-w-[560px] text-center">
+          {STEPS.map((s, i) => (
+            <p
+              key={s.num}
+              className="font-sans text-[clamp(16px,1.6vw,20px)] font-medium leading-[1.4] tracking-[0.01em] text-ink transition-all duration-500"
+              style={{
+                gridArea: "1 / 1",
+                opacity: i === active ? 1 : 0,
+                transform: i === active ? "none" : "translateY(12px)",
+              }}
+              aria-hidden={i !== active}
             >
-              {step.num}
-            </div>
-          </div>
+              <span className="tnum mr-2 text-[14px] tracking-[0.03em]" style={{ color: TONES[i] }}>
+                {s.num}
+              </span>
+              {s.desc}
+            </p>
+          ))}
         </div>
       </div>
     </section>

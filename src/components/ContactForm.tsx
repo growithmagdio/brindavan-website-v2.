@@ -81,7 +81,7 @@ export function ContactForm() {
               type="text"
               value={values.name}
               onChange={(event) => updateValue("name", event.target.value)}
-              className="w-full rounded-card border border-transparent bg-[rgba(247,59,32,0.05)] px-4 py-3.5 font-sans text-[16px] text-ink outline-none transition focus:border-signal focus:bg-white"
+              className="w-full rounded-card border border-transparent bg-[rgba(120, 88, 192,0.05)] px-4 py-3.5 font-sans text-[16px] text-ink outline-none transition focus:border-signal focus:bg-white"
               placeholder="Your name"
             />
           }
@@ -95,7 +95,7 @@ export function ContactForm() {
               type="email"
               value={values.email}
               onChange={(event) => updateValue("email", event.target.value)}
-              className="w-full rounded-card border border-transparent bg-[rgba(247,59,32,0.05)] px-4 py-3.5 font-sans text-[16px] text-ink outline-none transition focus:border-signal focus:bg-white"
+              className="w-full rounded-card border border-transparent bg-[rgba(120, 88, 192,0.05)] px-4 py-3.5 font-sans text-[16px] text-ink outline-none transition focus:border-signal focus:bg-white"
               placeholder="name@example.com"
             />
           }
@@ -111,7 +111,7 @@ export function ContactForm() {
               type="tel"
               value={values.phone}
               onChange={(event) => updateValue("phone", event.target.value)}
-              className="w-full rounded-card border border-transparent bg-[rgba(247,59,32,0.05)] px-4 py-3.5 font-sans text-[16px] text-ink outline-none transition focus:border-signal focus:bg-white"
+              className="w-full rounded-card border border-transparent bg-[rgba(120, 88, 192,0.05)] px-4 py-3.5 font-sans text-[16px] text-ink outline-none transition focus:border-signal focus:bg-white"
               placeholder="+65 8123 4567"
             />
           }
@@ -124,7 +124,7 @@ export function ContactForm() {
             <select
               value={values.subject}
               onChange={(event) => updateValue("subject", event.target.value)}
-              className="w-full rounded-card border border-transparent bg-[rgba(247,59,32,0.05)] px-4 py-3.5 font-sans text-[16px] text-ink outline-none transition focus:border-signal focus:bg-white"
+              className="w-full rounded-card border border-transparent bg-[rgba(120, 88, 192,0.05)] px-4 py-3.5 font-sans text-[16px] text-ink outline-none transition focus:border-signal focus:bg-white"
             >
               <option value="">Select a subject</option>
               {CONTACT_SUBJECT_OPTIONS.map((subject) => (
@@ -145,7 +145,7 @@ export function ContactForm() {
             rows={6}
             value={values.message}
             onChange={(event) => updateValue("message", event.target.value)}
-            className="w-full rounded-card border border-transparent bg-[rgba(247,59,32,0.05)] px-4 py-3.5 font-sans text-[16px] text-ink outline-none transition focus:border-signal focus:bg-white"
+            className="w-full rounded-card border border-transparent bg-[rgba(120, 88, 192,0.05)] px-4 py-3.5 font-sans text-[16px] text-ink outline-none transition focus:border-signal focus:bg-white"
             placeholder="Tell us a bit about what you need help with."
           />
         }
