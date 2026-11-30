@@ -4,18 +4,12 @@ interface DotGridProps {
   size?: number;
 }
 
-export function DotGrid({ opacity = 0.6, color = "#C8C8C8", size = 28 }: DotGridProps) {
-  return (
-    <div
-      style={{
-        position: "absolute",
-        inset: 0,
-        zIndex: 0,
-        overflow: "hidden",
-        backgroundImage: `radial-gradient(circle, ${color} 1.2px, transparent 1.2px)`,
-        backgroundSize: `${size}px ${size}px`,
-        opacity,
-      }}
-    />
-  );
+/**
+ * The premium (Apple-style) design system is deliberately flat: no decorative
+ * textures behind content. The component is kept so existing imports keep
+ * working, but it now renders nothing.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function DotGrid(_props: DotGridProps) {
+  return null;
 }

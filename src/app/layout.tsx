@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, DM_Serif_Display } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
@@ -7,17 +7,10 @@ import { getPublicSiteUrl } from "@/lib/env";
 import { organizationJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const dmSerif = DM_Serif_Display({
-  weight: ["400"],
-  subsets: ["latin"],
-  variable: "--font-dm-serif",
-  style: ["normal", "italic"],
+// Manrope (SIL OFL) is self-hosted as the Sequel Sans substitute named in the design system.
+const manrope = localFont({
+  src: [{ path: "./fonts/ManropeVariable.woff2", weight: "200 800", style: "normal" }],
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -60,7 +53,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
       </head>
-      <body className={`${dmSans.variable} ${dmSerif.variable} font-sans antialiased`}>
+      <body className={`${manrope.variable} font-sans antialiased`}>
         <Script
           defer
           data-domain="brindavanaccounts.com"

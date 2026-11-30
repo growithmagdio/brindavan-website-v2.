@@ -48,17 +48,22 @@ export default async function ServiceDetailPage(props: ServiceDetailPageProps) {
     <main>
       <section
         style={{
-          background: BRAND.accentBg,
-          padding: "150px 24px 84px",
+          background: BRAND.white,
+          padding: "200px 24px 88px",
           position: "relative",
           overflow: "hidden",
         }}
       >
-        <DotGrid opacity={0.34} color="#D2C2E5" size={30} />
-        <div style={{ maxWidth: 980, margin: "0 auto", position: "relative", zIndex: 1 }}>
-          <p className="eyebrow">Services</p>
-          <h1 className="section-title mt-5 max-w-4xl">{service.title}</h1>
-          <p className="section-copy mt-6 max-w-3xl">{service.heroSummary}</p>
+        <DotGrid opacity={0.34} color="#E7DCDB" size={30} />
+        <div aria-hidden className="hero-orb right-[-10%] top-[6%] h-[420px] w-[420px] md:h-[620px] md:w-[620px]" />
+        <div style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1 }}>
+          <p className="eyebrow enter">Services</p>
+          <h1 className="display-lg mt-6 max-w-[1100px] text-ink">
+            <span className="line-mask">
+              <span style={{ ["--enter-delay" as string]: "80ms" }}>{service.title}</span>
+            </span>
+          </h1>
+          <p className="enter section-copy mt-8 max-w-3xl !text-[clamp(18px,1.7vw,23px)] !font-medium !leading-[1.3]" style={{ ["--enter-delay" as string]: "240ms" }}>{service.heroSummary}</p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/contact" className="cta-primary">
               Talk to Brindavan
@@ -100,11 +105,9 @@ export default async function ServiceDetailPage(props: ServiceDetailPageProps) {
           <ScrollReveal delay={0.08} stiff={72} damp={11}>
             <div
               style={{
-                background: `linear-gradient(180deg, ${BRAND.accentBg}, ${BRAND.white})`,
-                border: `1px solid ${BRAND.accentBorder}`,
-                borderRadius: 24,
-                padding: 28,
-                boxShadow: "0 18px 44px rgba(28, 18, 43, 0.06)",
+                background: "rgba(247,59,32,0.05)",
+                borderRadius: 16,
+                padding: 32,
               }}
             >
               <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: BRAND.muted }}>
@@ -154,9 +157,9 @@ export default async function ServiceDetailPage(props: ServiceDetailPageProps) {
             style={{
               maxWidth: 1080,
               margin: "0 auto",
-              borderRadius: 28,
-              padding: "40px clamp(24px,5vw,56px)",
-              background: `linear-gradient(135deg, ${BRAND.accent} 0%, #4A2580 100%)`,
+              borderRadius: 24,
+              padding: "56px clamp(24px,5vw,64px)",
+              background: BRAND.signal,
               color: BRAND.white,
             }}
           >
@@ -165,10 +168,10 @@ export default async function ServiceDetailPage(props: ServiceDetailPageProps) {
             </p>
             <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div style={{ maxWidth: 640 }}>
-                <h2 className="font-sans text-[clamp(28px,4vw,40px)] font-bold leading-tight">
+                <h2 className="display-md font-sans">
                   Start with the service conversation, then shape the workflow around your business.
                 </h2>
-                <p className="mt-4 font-sans text-base leading-8" style={{ color: "rgba(255,255,255,0.8)" }}>
+                <p className="mt-5 font-sans text-[17px] leading-[1.5]" style={{ color: "rgba(255,255,255,0.88)" }}>
                   If this is the area you need help with, Brindavan can scope the work, set expectations, and map out the next compliance steps with you.
                 </p>
               </div>
@@ -180,9 +183,9 @@ export default async function ServiceDetailPage(props: ServiceDetailPageProps) {
                   alignItems: "center",
                   justifyContent: "center",
                   padding: "14px 24px",
-                  borderRadius: 999,
+                  borderRadius: 12,
                   background: BRAND.white,
-                  color: BRAND.accent,
+                  color: BRAND.ink,
                   textDecoration: "none",
                   whiteSpace: "nowrap",
                 }}

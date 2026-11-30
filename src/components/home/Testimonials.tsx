@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { DotGrid } from "@/components/ui/DotGrid";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { BRAND } from "@/lib/constants";
 import { HOME_TESTIMONIALS } from "@/data/homepage";
 
 function StarIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill={BRAND.accent}>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill={BRAND.signal}>
       <path d="M8 0L9.8 5.2L15.2 5.6L11.2 9.2L12.4 14.4L8 11.6L3.6 14.4L4.8 9.2L0.8 5.6L6.2 5.2Z" />
     </svg>
   );
@@ -16,80 +16,48 @@ function StarIcon() {
 
 export function Testimonials() {
   return (
-    <section style={{ padding: "100px 24px", background: BRAND.lightBg, position: "relative" }}>
-      <DotGrid opacity={0.5} color="#D0D0D0" size={28} />
-      <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative", zIndex: 1 }}>
+    <section className="relative bg-white px-6 py-[100px] md:py-[160px]">
+      <div className="mx-auto max-w-page">
         <ScrollReveal>
-          <h2
-            className="font-sans font-bold"
-            style={{
-              fontSize: "clamp(28px,4vw,46px)",
-              color: BRAND.dark,
-              textAlign: "center",
-              lineHeight: 1.15,
-              marginBottom: 60,
-            }}
-          >
+          <h2 className="display-md max-w-[900px] font-sans text-ink">
             {HOME_TESTIMONIALS.titlePrefix}{" "}
-            <em className="font-serif italic font-normal" style={{ color: BRAND.accent }}>
-              {HOME_TESTIMONIALS.titleEmphasis}
-            </em>{" "}
+            <em className="font-serif not-italic text-signal">{HOME_TESTIMONIALS.titleEmphasis}</em>{" "}
             {HOME_TESTIMONIALS.titleSuffix}
           </h2>
         </ScrollReveal>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 20 }}>
+        <div className="mt-16 grid gap-4 md:grid-cols-3">
           {HOME_TESTIMONIALS.items.map((t, i) => (
-            <ScrollReveal key={i} delay={i * 0.12} stiff={70} damp={10}>
-              <div
-                style={{
-                  background: BRAND.white,
-                  borderRadius: 16,
-                  padding: 36,
-                  border: "1px solid #E8E8E8",
-                  height: "100%",
-                  transition: "all 0.35s cubic-bezier(0.34,1.56,0.64,1)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = "translateY(-5px)";
-                  e.currentTarget.style.boxShadow = "0 14px 44px rgba(0,0,0,0.07)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = "translateY(0)";
-                  e.currentTarget.style.boxShadow = "none";
-                }}
-              >
-                <div style={{ display: "flex", gap: 4, marginBottom: 16 }}>
-                  {[...Array(5)].map((_, j) => (
-                    <StarIcon key={j} />
-                  ))}
-                </div>
-                <p className="font-sans text-[15px]" style={{ color: BRAND.dark, lineHeight: 1.7, marginBottom: 24 }}>
-                  &ldquo;{t.text}&rdquo;
-                </p>
-                <div>
-                  <div className="font-sans text-[15px] font-semibold" style={{ color: BRAND.dark }}>
-                    {t.name}
+            <ScrollReveal key={i} dir="flip" delay={i * 0.12} stiff={58} damp={11} style={{ height: "100%" }}>
+              <TiltCard className={`h-full overflow-hidden ${i === 1 ? "card-tint" : "card-lift"}`} max={5}>
+                <figure className="flex h-full flex-col p-7 md:p-9">
+                  <div className="mb-8 flex gap-1" aria-hidden>
+                    {[...Array(5)].map((_, j) => (
+                      <StarIcon key={j} />
+                    ))}
                   </div>
-                  {t.company && (
-                    <div className="font-sans text-[13px]" style={{ color: BRAND.muted, marginTop: 2 }}>
-                      {t.company}
-                    </div>
-                  )}
-                </div>
-              </div>
+                  <blockquote className="flex-1 font-sans text-[clamp(18px,1.6vw,21px)] font-medium leading-[1.4] tracking-[0.01em] text-ink">
+                    &ldquo;{t.text}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-10 flex items-center gap-3 border-t border-sand pt-5">
+                    <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-linen font-sans text-[15px] font-medium text-signal-ink">
+                      {t.name.replace(/^(Mr|Ms|Mrs|Dr)\.?\s*/i, "").charAt(0)}
+                    </span>
+                    <span>
+                      <span className="block font-sans text-[15px] font-medium text-ink">{t.name}</span>
+                      {t.company && <span className="mt-0.5 block font-sans text-[13px] tracking-[0.02em] text-ink-soft">{t.company}</span>}
+                    </span>
+                  </figcaption>
+                </figure>
+              </TiltCard>
             </ScrollReveal>
           ))}
         </div>
-        <ScrollReveal delay={0.4}>
-          <div style={{ textAlign: "center", marginTop: 48 }}>
-            <Link
-              href={HOME_TESTIMONIALS.cta.href}
-              className="font-sans text-[15px] font-semibold inline-flex items-center gap-1.5 transition-all duration-200 hover:gap-2.5"
-              style={{ color: BRAND.accent, textDecoration: "none" }}
-            >
+        <ScrollReveal delay={0.3}>
+          <div className="mt-12">
+            <Link href={HOME_TESTIMONIALS.cta.href} className="link-arrow">
               {HOME_TESTIMONIALS.cta.label}
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M3 8h10M9 4l4 4-4 4" stroke={BRAND.accent} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden>
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </Link>
           </div>

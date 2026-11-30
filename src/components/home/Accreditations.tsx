@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { DepthStage } from "@/components/ui/DepthStage";
 import { BRAND } from "@/lib/constants";
 import { HOME_ACCREDITATIONS, type AccreditationGroup, type AccreditationLogo } from "@/data/homepage";
 
@@ -37,7 +38,7 @@ function LogoCard({ logo }: { logo: AccreditationLogo }) {
       target="_blank"
       rel="noreferrer"
       aria-label={`${logo.name} website`}
-      className="group flex h-full flex-col items-center justify-between rounded-[24px] px-4 py-5 text-center no-underline transition duration-300 hover:-translate-y-1"
+      className="card-lift group flex h-full flex-col items-center justify-between px-4 py-6 text-center no-underline hover:-translate-y-1"
       style={{ minHeight: cardMinHeight }}
     >
       <div className="flex flex-1 items-center justify-center px-3 py-3">
@@ -55,7 +56,7 @@ function LogoCard({ logo }: { logo: AccreditationLogo }) {
           }}
         />
       </div>
-      <p className="mt-4 max-w-[18rem] font-sans text-sm font-semibold leading-7 text-brand-dark">
+      <p className="mt-4 max-w-[18rem] font-sans text-[13px] font-medium leading-[1.45] tracking-[0.03em] text-brand-dark">
         {logo.name}
       </p>
     </Link>
@@ -73,27 +74,19 @@ function GroupCard({
 }) {
   return (
     <Reveal enabled={reveal} delay={index * 0.12}>
-      <article
-        className="rounded-[32px] border border-brand-accent-border/80 p-6 md:p-8"
-        style={{
-          background:
-            "radial-gradient(circle at top left, rgba(107,63,160,0.08), transparent 34%), linear-gradient(180deg, #FFFFFF 0%, rgba(250,250,252,0.98) 100%)",
-          boxShadow: "0 18px 48px rgba(21, 16, 32, 0.08)",
-        }}
-      >
-        <div className="mb-6 flex flex-wrap items-center gap-3">
-          <span className="pill-tag">{group.label}</span>
-          <div className="h-px flex-1 min-w-16 bg-brand-accent-border/70" />
+      <article className="card-tint h-full p-6 md:p-10">
+        <div className="mb-8 flex flex-wrap items-center gap-3">
+          <span className="pill-tag !bg-white">{group.label}</span>
         </div>
-        <h3 className="font-sans text-[clamp(1.45rem,2vw,1.9rem)] font-semibold leading-tight text-brand-dark">
+        <h3 className="font-sans text-[clamp(1.75rem,2.6vw,2.06rem)] font-medium leading-[1.15] text-brand-dark">
           {group.title}
         </h3>
-        <p className="mt-3 max-w-2xl font-sans text-[15px] leading-7 text-brand-muted">
+        <p className="mt-4 max-w-2xl font-sans text-[16px] leading-[1.5] tracking-[0.01em] text-brand-muted">
           {group.description}
         </p>
 
         <div
-          className="mt-8 grid gap-x-6 gap-y-8 border-t border-brand-accent-border/60 pt-7 sm:grid-cols-2"
+          className="mt-8 grid gap-3 sm:grid-cols-2"
           style={{
             gridTemplateColumns: group.logos.length === 2 ? "repeat(2, minmax(0, 1fr))" : undefined,
           }}
@@ -113,35 +106,30 @@ export function Accreditations({ groups = HOME_ACCREDITATIONS.groups, mode = "ho
 
   return (
     <section
-      className={isPreview ? "rounded-[40px] border border-brand-accent-border/80 px-6 py-14 md:px-10" : "section-shell bg-white"}
-      style={{
-        background: isPreview
-          ? "linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(250,246,255,0.88) 100%)"
-          : "linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%)",
-      }}
+      className={isPreview ? "rounded-[24px] bg-white px-6 py-14 shadow-lift md:px-10" : "section-shell bg-white"}
     >
       <div className={isPreview ? "mx-auto max-w-screen-content" : "section-inner"}>
         <Reveal enabled={shouldReveal}>
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow justify-center">{HOME_ACCREDITATIONS.eyebrow}</p>
-            <h2 className="mt-4 font-sans text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.08] text-brand-dark">
+          <div className="max-w-4xl">
+            <p className="eyebrow">{HOME_ACCREDITATIONS.eyebrow}</p>
+            <h2 className="display-md mt-6 font-sans text-brand-dark">
               {HOME_ACCREDITATIONS.titlePrefix}{" "}
-              <em className="font-serif font-normal italic text-brand-accent">
+              <em className="font-serif font-normal not-italic text-signal">
                 {HOME_ACCREDITATIONS.titleEmphasis}
               </em>{" "}
               {HOME_ACCREDITATIONS.titleSuffix}
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl font-sans text-[16px] leading-8 text-brand-muted">
+            <p className="mt-6 max-w-2xl font-sans text-[clamp(17px,1.6vw,21px)] font-medium leading-[1.35] text-brand-muted">
               {HOME_ACCREDITATIONS.description}
             </p>
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 xl:grid-cols-[1.3fr_1fr]">
+        <DepthStage className="mt-16 grid gap-4 xl:grid-cols-[1.3fr_1fr]">
           {groups.map((group, index) => (
             <GroupCard key={group.title} group={group} index={index} reveal={shouldReveal} />
           ))}
-        </div>
+        </DepthStage>
 
         <div className="mt-8 text-center">
           <p

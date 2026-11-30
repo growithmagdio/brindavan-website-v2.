@@ -1,12 +1,22 @@
+// Visual tokens only — "editorial fintech on warm marble" (Jeton reference).
+// Signal orange is the single chromatic voice; ink roast is the body colour.
 export const BRAND = {
-  accent: "#6B3FA0",
-  accentLight: "#8B5FC0",
-  accentBg: "#F5F0FA",
-  accentBorder: "#D4C4E8",
-  dark: "#1A1A1A",
-  muted: "#6B6B6B",
-  lightBg: "#FAFAFA",
+  accent: "#D42C13",
+  accentLight: "#F73B20",
+  accentBg: "#FDEDEA",
+  accentBorder: "#E7DCDB",
+  dark: "#360802",
+  muted: "#7A5A55",
+  lightBg: "#FFFFFF",
   white: "#FFFFFF",
+  signal: "#F73B20",
+  ink: "#360802",
+  sand: "#E7DCDB",
+  linen: "#FDEDEA",
+  ash: "#ABABAB",
+  coral: "#FB2D54",
+  cobalt: "#477EE9",
+  emerald: "#34C771",
 } as const;
 
 export const CONTACT = {

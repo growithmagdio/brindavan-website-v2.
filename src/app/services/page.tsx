@@ -15,18 +15,19 @@ export const metadata = publicPageMetadata({
 export default function ServicesPage() {
   return (
     <main>
-      <section
-        style={{
-          background: BRAND.accentBg,
-          padding: "140px 24px 72px",
-          textAlign: "center",
-        }}
-      >
-        <div style={{ maxWidth: 780, margin: "0 auto" }}>
-          <p className="eyebrow justify-center">Services</p>
-          <h1 className="mt-5 section-title">{SERVICES_PAGE_CONTENT.title}</h1>
-          <p className="section-copy mt-6">{SERVICES_PAGE_CONTENT.subtitle}</p>
-          <p className="mx-auto mt-5 max-w-2xl font-sans text-sm leading-7 text-brand-muted">
+      <section className="relative overflow-hidden" style={{ background: BRAND.white, padding: "200px 24px 80px" }}>
+        <div aria-hidden className="hero-orb right-[-12%] top-[8%] h-[420px] w-[420px] md:h-[620px] md:w-[620px]" />
+        <div className="relative z-[1]" style={{ maxWidth: 1200, margin: "0 auto" }}>
+          <p className="eyebrow enter">Services</p>
+          <h1 className="display-lg mt-6 max-w-[1100px] text-ink">
+            <span className="line-mask">
+              <span style={{ ["--enter-delay" as string]: "80ms" }}>{SERVICES_PAGE_CONTENT.title}</span>
+            </span>
+          </h1>
+          <p className="enter mt-8 max-w-[640px] font-sans text-[clamp(18px,1.7vw,23px)] font-medium leading-[1.3] text-ink-soft" style={{ ["--enter-delay" as string]: "240ms" }}>
+            {SERVICES_PAGE_CONTENT.subtitle}
+          </p>
+          <p className="enter mt-5 max-w-2xl font-sans text-[15px] leading-7 text-brand-muted" style={{ ["--enter-delay" as string]: "320ms" }}>
             {SERVICES_PAGE_CONTENT.intro}
           </p>
         </div>
@@ -48,10 +49,9 @@ export default function ServicesPage() {
               <ScrollReveal key={service.title} delay={index * 0.05} stiff={70} damp={10}>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="surface-card block h-full"
+                  className="surface-card card-lift group block h-full"
                   style={{
-                    borderColor: BRAND.accentBorder,
-                    background: index % 4 === 0 ? `linear-gradient(180deg, ${BRAND.accentBg}, white)` : BRAND.white,
+                    background: index % 4 === 0 ? "rgba(247,59,32,0.05)" : BRAND.white,
                     textDecoration: "none",
                   }}
                 >

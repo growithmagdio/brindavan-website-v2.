@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { DotGrid } from "@/components/ui/DotGrid";
 import { BRAND } from "@/lib/constants";
 import { HOME_FAQS } from "@/data/homepage";
 
@@ -10,76 +9,50 @@ export function FAQSection() {
   const [oi, setOi] = useState<number | null>(null);
 
   return (
-    <section style={{ position: "relative", padding: "100px 24px", background: BRAND.white, overflow: "hidden" }}>
-      <DotGrid opacity={0.4} color="#D5D5D5" size={28} />
-      <div style={{ maxWidth: 740, margin: "0 auto", position: "relative", zIndex: 1 }}>
+    <section className="relative bg-white px-6 py-[100px] md:py-[160px]">
+      <div className="mx-auto grid max-w-page gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <ScrollReveal>
-          <h2
-            className="font-sans font-bold"
-            style={{
-              fontSize: "clamp(30px,4.5vw,50px)",
-              color: BRAND.dark,
-              textAlign: "center",
-              lineHeight: 1.1,
-              marginBottom: 56,
-            }}
-          >
-            <em className="font-serif italic font-normal" style={{ color: BRAND.accent }}>
-              Frequently
-            </em>{" "}
-            Asked Questions.
+          <h2 className="display-md font-sans text-ink lg:sticky lg:top-32">
+            <em className="font-serif not-italic text-signal">Frequently</em> Asked Questions.
           </h2>
         </ScrollReveal>
-        <div>
+        <div className="border-t border-sand">
           {HOME_FAQS.map((f, i) => (
-            <ScrollReveal key={i} delay={i * 0.07} stiff={80} damp={11}>
-              <div style={{ borderBottom: "1px solid #E8E8E8" }}>
+            <ScrollReveal key={i} delay={i * 0.06} stiff={80} damp={12}>
+              <div className="border-b border-sand">
                 <button
                   onClick={() => setOi(oi === i ? null : i)}
-                  style={{
-                    width: "100%",
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    padding: "22px 0",
-                    background: "none",
-                    border: "none",
-                    cursor: "pointer",
-                    textAlign: "left",
-                  }}
+                  aria-expanded={oi === i}
+                  className="group flex w-full cursor-pointer items-center justify-between gap-6 bg-transparent py-7 text-left"
+                  style={{ border: "none" }}
                 >
-                  <span className="font-sans text-[17px] font-medium" style={{ color: BRAND.dark, paddingRight: 24 }}>
+                  <span className="font-sans text-[clamp(18px,1.7vw,23px)] font-medium leading-[1.25] tracking-[0.01em] text-ink transition-colors group-hover:text-signal-ink">
                     {f.q}
                   </span>
-                  <div
+                  <span
+                    aria-hidden
+                    className="flex h-10 w-10 min-w-10 items-center justify-center rounded-full"
                     style={{
-                      width: 36,
-                      height: 36,
-                      minWidth: 36,
-                      borderRadius: 10,
-                      background: BRAND.accent,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      transition: "transform 0.4s cubic-bezier(0.34,1.56,0.64,1)",
+                      background: oi === i ? BRAND.signal : BRAND.linen,
+                      transition: "transform 0.5s cubic-bezier(0.22,1,0.36,1), background 0.3s",
                       transform: oi === i ? "rotate(45deg)" : "rotate(0)",
                     }}
                   >
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                      <path d="M8 3v10M3 8h10" stroke="white" strokeWidth="2" strokeLinecap="round" />
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                      <path d="M8 3v10M3 8h10" stroke={oi === i ? "white" : BRAND.accent} strokeWidth="1.8" strokeLinecap="round" />
                     </svg>
-                  </div>
+                  </span>
                 </button>
                 <div
                   style={{
-                    maxHeight: oi === i ? 300 : 0,
-                    overflow: "hidden",
-                    transition: "max-height 0.5s cubic-bezier(0.34,1.56,0.64,1)",
+                    display: "grid",
+                    gridTemplateRows: oi === i ? "1fr" : "0fr",
+                    transition: "grid-template-rows 0.55s cubic-bezier(0.22,1,0.36,1)",
                   }}
                 >
-                  <p className="font-sans text-[15px]" style={{ color: BRAND.muted, lineHeight: 1.7, paddingBottom: 22, paddingRight: 60 }}>
-                    {f.a}
-                  </p>
+                  <div style={{ overflow: "hidden" }}>
+                    <p className="pb-8 pr-14 font-sans text-[16px] leading-[1.55] tracking-[0.01em] text-ink-soft">{f.a}</p>
+                  </div>
                 </div>
               </div>
             </ScrollReveal>

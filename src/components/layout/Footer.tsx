@@ -17,9 +17,9 @@ export function Footer() {
   return (
     <footer
       className="font-sans"
-      style={{ background: BRAND.lightBg, padding: "60px 24px 32px", borderTop: "1px solid #E5E5E5" }}
+      style={{ background: BRAND.white, padding: "0 14px 14px" }}
     >
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+      <div style={{ maxWidth: 1232, margin: "0 auto", background: BRAND.linen, borderRadius: 24, padding: "72px clamp(24px,5vw,64px) 32px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 40, marginBottom: 48 }}>
           <div>
             <Image src={LOGO_SRC} alt="Brindavan Accounts" width={108} height={36} style={{ height: 36, width: "auto", marginBottom: 16 }} />
@@ -28,7 +28,7 @@ export function Footer() {
             </p>
           </div>
           <div>
-            <p className="text-[13px] font-semibold uppercase tracking-wider" style={{ color: BRAND.muted, marginBottom: 16 }}>
+            <p className="text-[13px] font-medium uppercase tracking-[0.08em]" style={{ color: BRAND.muted, marginBottom: 16 }}>
               Services
             </p>
             {FOOTER_NAVIGATION.services.map((s) => (
@@ -43,7 +43,7 @@ export function Footer() {
             ))}
           </div>
           <div>
-            <p className="text-[13px] font-semibold uppercase tracking-wider" style={{ color: BRAND.muted, marginBottom: 16 }}>
+            <p className="text-[13px] font-medium uppercase tracking-[0.08em]" style={{ color: BRAND.muted, marginBottom: 16 }}>
               Company
             </p>
             {FOOTER_NAVIGATION.company.map((s) => (
@@ -58,7 +58,7 @@ export function Footer() {
             ))}
           </div>
           <div>
-            <p className="text-[13px] font-semibold uppercase tracking-wider" style={{ color: BRAND.muted, marginBottom: 16 }}>
+            <p className="text-[13px] font-medium uppercase tracking-[0.08em]" style={{ color: BRAND.muted, marginBottom: 16 }}>
               Resources
             </p>
             {FOOTER_NAVIGATION.resources.map((s) => (
@@ -73,7 +73,7 @@ export function Footer() {
             ))}
           </div>
           <div>
-            <p className="text-[13px] font-semibold uppercase tracking-wider" style={{ color: BRAND.muted, marginBottom: 16 }}>
+            <p className="text-[13px] font-medium uppercase tracking-[0.08em]" style={{ color: BRAND.muted, marginBottom: 16 }}>
               Portfolio
             </p>
             {FOOTER_NAVIGATION.portfolio.map((s) => (
@@ -88,7 +88,7 @@ export function Footer() {
             ))}
           </div>
           <div>
-            <p className="text-[13px] font-semibold uppercase tracking-wider" style={{ color: BRAND.muted, marginBottom: 16 }}>
+            <p className="text-[13px] font-medium uppercase tracking-[0.08em]" style={{ color: BRAND.muted, marginBottom: 16 }}>
               Contact
             </p>
             <p className="text-sm" style={{ color: BRAND.dark, lineHeight: 1.8 }}>
@@ -110,7 +110,7 @@ export function Footer() {
                 marginTop: 16,
                 padding: "10px 20px",
                 borderRadius: 100,
-                background: "#1A7F4B",
+                background: BRAND.accent,
                 color: "white",
                 fontSize: 13,
                 textDecoration: "none",
@@ -133,7 +133,7 @@ export function Footer() {
         </div>
         <div
           style={{
-            borderTop: "1px solid #E5E5E5",
+            borderTop: `1px solid ${BRAND.sand}`,
             paddingTop: 24,
             display: "flex",
             justifyContent: "space-between",

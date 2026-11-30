@@ -8,7 +8,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 interface ScrollRevealProps {
   children: ReactNode;
   delay?: number;
-  dir?: "up" | "left" | "right" | "scale";
+  dir?: "up" | "left" | "right" | "scale" | "flip";
   stiff?: number;
   damp?: number;
   style?: CSSProperties;
@@ -37,14 +37,18 @@ export function ScrollReveal({
   // Reduced-motion visitors get the content in place, with no slide or scale.
   const p = reducedMotion ? 1 : spring;
   const d = 65;
+  // Every entrance carries a little depth: content tips up off a 3D plane.
+  const q = 1 - p;
   const tf =
     dir === "up"
-      ? `translateY(${(1 - p) * d}px)`
+      ? `perspective(1200px) translate3d(0, ${q * d}px, ${q * -60}px) rotateX(${q * 16}deg)`
       : dir === "left"
-        ? `translateX(${(1 - p) * -d}px)`
+        ? `perspective(1200px) translate3d(${q * -d}px, 0, 0) rotateY(${q * 18}deg)`
         : dir === "right"
-          ? `translateX(${(1 - p) * d}px)`
-          : `scale(${0.88 + p * 0.12})`;
+          ? `perspective(1200px) translate3d(${q * d}px, 0, 0) rotateY(${q * -18}deg)`
+          : dir === "flip"
+            ? `perspective(1200px) translate3d(0, ${q * 40}px, ${q * -160}px) rotateY(${q * -38}deg) rotateX(${q * 10}deg)`
+            : `perspective(1200px) translate3d(0, 0, ${q * -220}px) scale(${0.9 + p * 0.1})`;
 
   return (
     <div
@@ -52,6 +56,7 @@ export function ScrollReveal({
       style={{
         opacity: Math.max(0, Math.min(1, p * 1.4)),
         transform: tf,
+        transformOrigin: dir === "flip" ? "0% 50%" : "50% 100%",
         willChange: p < 1 ? "transform, opacity" : "auto",
         ...style,
       }}

@@ -67,7 +67,7 @@ export function ContactForm() {
   }
 
   return (
-    <form className="space-y-5 rounded-3xl border border-neutral-200 bg-white p-8 shadow-sm" onSubmit={handleSubmit} noValidate>
+    <form className="space-y-5 rounded-card bg-white p-8 shadow-lift md:p-10" onSubmit={handleSubmit} noValidate>
       {serverError ? (
         <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 font-sans text-sm text-red-700">{serverError}</div>
       ) : null}
@@ -81,7 +81,7 @@ export function ContactForm() {
               type="text"
               value={values.name}
               onChange={(event) => updateValue("name", event.target.value)}
-              className="w-full rounded-2xl border border-neutral-300 px-4 py-3 font-sans text-sm outline-none transition focus:border-brand-accent"
+              className="w-full rounded-card border border-transparent bg-[rgba(247,59,32,0.05)] px-4 py-3.5 font-sans text-[16px] text-ink outline-none transition focus:border-signal focus:bg-white"
               placeholder="Your name"
             />
           }
@@ -95,7 +95,7 @@ export function ContactForm() {
               type="email"
               value={values.email}
               onChange={(event) => updateValue("email", event.target.value)}
-              className="w-full rounded-2xl border border-neutral-300 px-4 py-3 font-sans text-sm outline-none transition focus:border-brand-accent"
+              className="w-full rounded-card border border-transparent bg-[rgba(247,59,32,0.05)] px-4 py-3.5 font-sans text-[16px] text-ink outline-none transition focus:border-signal focus:bg-white"
               placeholder="name@example.com"
             />
           }
@@ -111,7 +111,7 @@ export function ContactForm() {
               type="tel"
               value={values.phone}
               onChange={(event) => updateValue("phone", event.target.value)}
-              className="w-full rounded-2xl border border-neutral-300 px-4 py-3 font-sans text-sm outline-none transition focus:border-brand-accent"
+              className="w-full rounded-card border border-transparent bg-[rgba(247,59,32,0.05)] px-4 py-3.5 font-sans text-[16px] text-ink outline-none transition focus:border-signal focus:bg-white"
               placeholder="+65 8123 4567"
             />
           }
@@ -124,7 +124,7 @@ export function ContactForm() {
             <select
               value={values.subject}
               onChange={(event) => updateValue("subject", event.target.value)}
-              className="w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 font-sans text-sm outline-none transition focus:border-brand-accent"
+              className="w-full rounded-card border border-transparent bg-[rgba(247,59,32,0.05)] px-4 py-3.5 font-sans text-[16px] text-ink outline-none transition focus:border-signal focus:bg-white"
             >
               <option value="">Select a subject</option>
               {CONTACT_SUBJECT_OPTIONS.map((subject) => (
@@ -145,7 +145,7 @@ export function ContactForm() {
             rows={6}
             value={values.message}
             onChange={(event) => updateValue("message", event.target.value)}
-            className="w-full rounded-2xl border border-neutral-300 px-4 py-3 font-sans text-sm outline-none transition focus:border-brand-accent"
+            className="w-full rounded-card border border-transparent bg-[rgba(247,59,32,0.05)] px-4 py-3.5 font-sans text-[16px] text-ink outline-none transition focus:border-signal focus:bg-white"
             placeholder="Tell us a bit about what you need help with."
           />
         }
@@ -154,7 +154,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="inline-flex items-center justify-center rounded-full bg-brand-accent px-6 py-3 font-sans text-sm font-semibold text-white transition hover:bg-brand-accent-light disabled:cursor-not-allowed disabled:opacity-70"
+        className="inline-flex items-center justify-center rounded-button bg-brand-accent px-6 py-3.5 font-sans text-[15px] font-medium tracking-[0.03em] text-white transition hover:bg-brand-accent-light hover:shadow-warm disabled:cursor-not-allowed disabled:opacity-70"
       >
         {isPending ? "Sending..." : "Send Enquiry"}
       </button>

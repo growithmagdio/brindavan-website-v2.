@@ -47,45 +47,43 @@ export function Nav() {
     setMobileExpanded((current) => (current === label ? null : label));
   }
 
+  const linkColor = (active: boolean) => (active ? BRAND.ink : "rgba(54,8,2,0.72)");
+
   return (
     <nav
+      aria-label="Primary"
       style={{
         position: "fixed",
-        top: 0,
+        top: scrolled ? 10 : 18,
         left: 0,
         right: 0,
         zIndex: 1000,
-        padding: scrolled ? "10px 0" : "18px 0",
-        background: scrolled ? "rgba(255,255,255,0.97)" : "rgba(255,255,255,0.5)",
-        backdropFilter: "blur(20px)",
-        WebkitBackdropFilter: "blur(20px)",
-        borderBottom: scrolled ? "1px solid #e8e8e8" : "1px solid transparent",
-        transition: "all 0.35s cubic-bezier(0.16,1,0.3,1)",
+        padding: "0 14px",
+        transition: "top 0.5s cubic-bezier(0.22,1,0.36,1)",
       }}
     >
       <div
         style={{
-          maxWidth: 1200,
+          maxWidth: 1232,
           margin: "0 auto",
-          padding: "0 32px",
+          padding: "8px 8px 8px 22px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
+          borderRadius: mobileOpen ? 24 : 84,
+          background: scrolled || mobileOpen ? "rgba(255,255,255,0.78)" : "rgba(255,255,255,0.5)",
+          backdropFilter: "blur(20px) saturate(160%)",
+          WebkitBackdropFilter: "blur(20px) saturate(160%)",
+          boxShadow: scrolled ? "rgba(0,0,0,0.05) 0px -4px 16px 0px, inset 0 0 0 1px rgba(231,220,219,0.7)" : "inset 0 0 0 1px rgba(231,220,219,0.55)",
+          transition: "background 0.5s cubic-bezier(0.22,1,0.36,1), box-shadow 0.5s, border-radius 0.3s ease",
         }}
       >
         <Link href="/" style={{ display: "flex", alignItems: "center", textDecoration: "none" }}>
-          <Image src={LOGO_SRC} alt="Brindavan Accounts" width={120} height={40} style={{ height: 40, width: "auto" }} priority />
+          <Image src={LOGO_SRC} alt="Brindavan Accounts" width={120} height={40} style={{ height: 34, width: "auto" }} priority />
         </Link>
         <div
           className="desktop-nav"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 18,
-            fontSize: 15,
-            fontWeight: 500,
-            color: BRAND.dark,
-          }}
+          style={{ display: "flex", alignItems: "center", gap: 2, fontSize: 14, fontWeight: 450, letterSpacing: "0.03em" }}
         >
           {PRIMARY_NAVIGATION.map((item) => {
             const active = isActivePath(pathname, item);
@@ -101,28 +99,35 @@ export function Nav() {
                   href={item.href}
                   className="font-sans"
                   style={{
-                    color: isPortal ? "white" : active ? BRAND.accent : BRAND.dark,
+                    position: "relative",
+                    color: isPortal ? "white" : linkColor(active),
                     textDecoration: "none",
-                    padding: isPortal ? "10px 22px" : "8px 14px",
-                    borderRadius: 999,
-                    background: isPortal ? BRAND.accent : active ? BRAND.accentBg : "transparent",
-                    boxShadow: isPortal ? `0 4px 24px ${BRAND.accent}33` : "none",
-                    transition: "all 0.2s",
+                    padding: isPortal ? "11px 18px" : "9px 12px",
+                    marginLeft: isPortal ? 10 : 0,
+                    borderRadius: isPortal ? 84 : 8,
+                    fontWeight: isPortal || active ? 500 : 450,
+                    background: isPortal ? BRAND.accent : "transparent",
+                    transition: "background 0.25s, color 0.25s, box-shadow 0.4s",
                   }}
                   onMouseEnter={(e) => {
                     if (isPortal) {
-                      e.currentTarget.style.background = BRAND.accentLight;
-                      e.currentTarget.style.transform = "translateY(-1px)";
+                      e.currentTarget.style.background = BRAND.signal;
+                      e.currentTarget.style.boxShadow = "rgba(247,59,32,0.1) 0px 8px 24px 0px, rgba(247,59,32,0.05) 0px 2px 8px 0px";
+                    } else {
+                      e.currentTarget.style.color = BRAND.accent;
                     }
                   }}
                   onMouseLeave={(e) => {
                     if (isPortal) {
                       e.currentTarget.style.background = BRAND.accent;
-                      e.currentTarget.style.transform = "translateY(0)";
+                      e.currentTarget.style.boxShadow = "none";
+                    } else {
+                      e.currentTarget.style.color = linkColor(active);
                     }
                   }}
                 >
                   {item.label}
+                  {active && !isPortal && <span aria-hidden className="nav-dot" />}
                 </Link>
               );
             }
@@ -138,41 +143,44 @@ export function Nav() {
                   href={item.href}
                   className="font-sans"
                   style={{
+                    position: "relative",
                     display: "inline-flex",
                     alignItems: "center",
-                    gap: 6,
-                    color: active ? BRAND.accent : BRAND.dark,
+                    gap: 5,
+                    color: active || isOpen ? BRAND.ink : "rgba(54,8,2,0.72)",
                     textDecoration: "none",
-                    padding: "8px 14px",
-                    borderRadius: 999,
-                    background: active ? BRAND.accentBg : "transparent",
+                    padding: "9px 12px",
+                    borderRadius: 8,
+                    fontWeight: active ? 500 : 450,
+                    transition: "color 0.2s",
                   }}
                 >
                   {item.label}
                   <svg
-                    width="12"
-                    height="12"
+                    width="10"
+                    height="10"
                     viewBox="0 0 12 12"
                     fill="none"
-                    style={{
-                      transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
-                      transition: "transform 0.2s",
-                    }}
+                    style={{ opacity: 0.6, transform: isOpen ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.25s" }}
                   >
                     <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                   </svg>
+                  {active && <span aria-hidden className="nav-dot" />}
                 </Link>
 
                 {isOpen && (
-                  <div style={{ position: "absolute", top: "100%", left: 0, paddingTop: 12, width: isServices ? 300 : 280 }}>
+                  <div style={{ position: "absolute", top: "100%", left: -8, paddingTop: 14, width: isServices ? 300 : 272 }}>
                     <div
+                      className="enter"
                       style={{
-                        borderRadius: 18,
-                        border: `1px solid ${BRAND.accentBorder}`,
-                        background: "rgba(255,255,255,0.98)",
-                        padding: "10px 0",
-                        boxShadow: "0 18px 48px rgba(21,16,32,0.12)",
-                        backdropFilter: "blur(16px)",
+                        ["--enter-delay" as string]: "0ms",
+                        animationDuration: "0.45s",
+                        borderRadius: 16,
+                        background: "rgba(255,255,255,0.92)",
+                        backdropFilter: "blur(24px) saturate(160%)",
+                        WebkitBackdropFilter: "blur(24px) saturate(160%)",
+                        boxShadow: "rgba(247,59,32,0.1) 0px 8px 24px 0px, rgba(247,59,32,0.05) 0px 2px 8px 0px, inset 0 0 0 1px rgba(231,220,219,0.7)",
+                        padding: 8,
                         maxHeight: isServices ? "70vh" : undefined,
                         overflowY: isServices ? "auto" : undefined,
                       }}
@@ -184,17 +192,21 @@ export function Nav() {
                           className="font-sans"
                           style={{
                             display: "block",
-                            padding: "12px 18px",
-                            color: pathname === child.href ? BRAND.accent : BRAND.dark,
+                            padding: "10px 14px",
+                            borderRadius: 8,
+                            color: pathname === child.href ? BRAND.accent : BRAND.ink,
                             textDecoration: "none",
                             fontSize: 14,
-                            fontWeight: pathname === child.href ? 600 : 500,
+                            fontWeight: pathname === child.href ? 500 : 450,
+                            letterSpacing: "0.02em",
                           }}
                           onMouseEnter={(e) => {
-                            e.currentTarget.style.background = BRAND.accentBg;
+                            e.currentTarget.style.background = "rgba(247,59,32,0.05)";
+                            e.currentTarget.style.color = BRAND.accent;
                           }}
                           onMouseLeave={(e) => {
                             e.currentTarget.style.background = "transparent";
+                            e.currentTarget.style.color = pathname === child.href ? BRAND.accent : BRAND.ink;
                           }}
                         >
                           {child.label}
@@ -214,13 +226,13 @@ export function Nav() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
           onClick={() => setMobileOpen(!mobileOpen)}
-          style={{ display: "none", background: "none", border: "none", cursor: "pointer", padding: 8, color: BRAND.dark }}
+          style={{ display: "none", background: "none", border: "none", cursor: "pointer", padding: 10, color: BRAND.ink }}
         >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
             {mobileOpen ? (
-              <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
             ) : (
-              <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <path d="M4 9H20M4 15H20" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
             )}
           </svg>
         </button>
@@ -228,15 +240,22 @@ export function Nav() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="mobile-menu font-sans"
+          className="mobile-menu font-sans enter"
           style={{
+            ["--enter-delay" as string]: "0ms",
+            animationDuration: "0.45s",
             position: "absolute",
-            top: "100%",
-            left: 0,
-            right: 0,
-            background: "white",
-            borderBottom: "1px solid #eee",
-            padding: "20px 32px",
+            top: "calc(100% + 8px)",
+            left: 14,
+            right: 14,
+            maxHeight: "calc(100svh - 100px)",
+            overflowY: "auto",
+            borderRadius: 16,
+            background: "rgba(255,255,255,0.96)",
+            backdropFilter: "blur(24px) saturate(160%)",
+            WebkitBackdropFilter: "blur(24px) saturate(160%)",
+            boxShadow: "rgba(247,59,32,0.1) 0px 8px 24px 0px, inset 0 0 0 1px rgba(231,220,219,0.7)",
+            padding: "8px 22px 18px",
           }}
         >
           {PRIMARY_NAVIGATION.map((item) => {
@@ -250,11 +269,11 @@ export function Nav() {
                   style={{
                     display: "block",
                     padding: "14px 0",
-                    color: active ? BRAND.accent : BRAND.dark,
+                    color: active ? BRAND.accent : BRAND.ink,
                     textDecoration: "none",
-                    fontSize: 16,
-                    fontWeight: 600,
-                    borderBottom: "1px solid #f0f0f0",
+                    fontSize: 24,
+                    fontWeight: 500,
+                    borderBottom: `1px solid ${BRAND.sand}`,
                   }}
                   onClick={() => setMobileOpen(false)}
                 >
@@ -266,7 +285,7 @@ export function Nav() {
             const expanded = mobileExpanded === item.label;
 
             return (
-              <div key={item.label} style={{ borderBottom: "1px solid #f0f0f0" }}>
+              <div key={item.label} style={{ borderBottom: `1px solid ${BRAND.sand}` }}>
                 <button
                   type="button"
                   onClick={() => toggleAccordion(item.label)}
@@ -278,9 +297,9 @@ export function Nav() {
                     padding: "14px 0",
                     background: "none",
                     border: "none",
-                    color: active ? BRAND.accent : BRAND.dark,
-                    fontSize: 16,
-                    fontWeight: 600,
+                    color: active ? BRAND.accent : BRAND.ink,
+                    fontSize: 24,
+                    fontWeight: 500,
                     textAlign: "left",
                     cursor: "pointer",
                   }}
@@ -291,10 +310,7 @@ export function Nav() {
                     height="14"
                     viewBox="0 0 14 14"
                     fill="none"
-                    style={{
-                      transform: expanded ? "rotate(180deg)" : "rotate(0deg)",
-                      transition: "transform 0.2s",
-                    }}
+                    style={{ transform: expanded ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.25s" }}
                   >
                     <path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                   </svg>
@@ -307,11 +323,11 @@ export function Nav() {
                         href={child.href}
                         style={{
                           display: "block",
-                          padding: "10px 0 10px 14px",
+                          padding: "9px 0 9px 2px",
                           color: pathname === child.href ? BRAND.accent : BRAND.muted,
                           textDecoration: "none",
-                          fontSize: 15,
-                          fontWeight: pathname === child.href ? 600 : 500,
+                          fontSize: 16,
+                          fontWeight: pathname === child.href ? 500 : 450,
                         }}
                         onClick={() => setMobileOpen(false)}
                       >

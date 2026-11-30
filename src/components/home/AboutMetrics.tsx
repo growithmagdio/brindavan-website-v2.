@@ -1,103 +1,82 @@
 "use client";
 
+import { useCallback } from "react";
 import Image from "next/image";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { DotGrid } from "@/components/ui/DotGrid";
+import { DepthStage } from "@/components/ui/DepthStage";
 import { AnimatedNumber } from "@/components/charts/AnimatedNumber";
-import { BRAND } from "@/lib/constants";
+import { useViewportProgress } from "@/hooks/useViewportProgress";
 import { DIRECTOR } from "@/data/about";
-import { HOME_ABOUT, HOME_STATS, type HomeStat } from "@/data/homepage";
-
-function StatCard({ stat }: { stat: HomeStat }) {
-  return (
-    <div
-      className={`flex h-full min-h-[168px] flex-col justify-between gap-6 rounded-2xl p-7 transition-[transform,box-shadow] duration-500 ease-out-expo hover:-translate-y-1.5 hover:shadow-[0_18px_48px_rgba(21,16,32,0.12)] ${
-        stat.filled ? "bg-brand-accent text-white" : "border border-[#E8E2F2] bg-white"
-      }`}
-    >
-      <div className="font-sans text-[48px] font-bold leading-none tracking-[-0.03em]" style={{ color: stat.filled ? BRAND.white : BRAND.accent }}>
-        <AnimatedNumber value={stat.end} duration={1800} />
-        {stat.suffix}
-      </div>
-      <div
-        className="whitespace-pre-line font-sans text-[15px] font-medium leading-snug"
-        style={{ color: stat.filled ? "rgba(255,255,255,0.85)" : BRAND.muted }}
-      >
-        {stat.label}
-      </div>
-    </div>
-  );
-}
+import { HOME_ABOUT, HOME_STATS } from "@/data/homepage";
 
 export function AboutMetrics() {
+  // Portrait drifts and settles inside its frame as the section scrolls.
+  const photoRef = useViewportProgress<HTMLDivElement>(
+    useCallback((p: number, el: HTMLDivElement) => {
+      el.style.transform = `scale(${1.18 - Math.min(1, p * 1.5) * 0.18}) translate3d(0, ${(0.5 - p) * 40}px, 0)`;
+    }, []),
+  );
+
   return (
-    <section style={{ position: "relative", padding: "100px 24px 80px", background: BRAND.white, overflow: "hidden" }}>
-      <DotGrid opacity={0.45} color="#D5D5D5" size={28} />
-      <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative", zIndex: 1 }}>
-        <ScrollReveal>
-          <div style={{ textAlign: "center", marginBottom: 12 }}>
-            <span className="font-sans text-[13px] font-semibold uppercase tracking-widest" style={{ color: BRAND.muted }}>
-              {HOME_ABOUT.eyebrow}
-            </span>
-          </div>
-          <h2
-            className="font-sans font-bold"
-            style={{
-              fontSize: "clamp(28px,4.5vw,48px)",
-              color: BRAND.dark,
-              textAlign: "center",
-              lineHeight: 1.12,
-              marginBottom: 60,
-            }}
-          >
-            {HOME_ABOUT.titlePrefix}{" "}
-            <em className="font-serif italic font-normal" style={{ color: BRAND.accent }}>
-              {HOME_ABOUT.titleEmphasis}
-            </em>{" "}
-            {HOME_ABOUT.titleSuffix}
-          </h2>
-        </ScrollReveal>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(320px,1fr))", gap: 48, alignItems: "center" }}>
-          <ScrollReveal delay={0.1} dir="left" stiff={65} damp={10}>
-            <div
-              style={{
-                borderRadius: 20,
-                overflow: "hidden",
-                border: `3px solid ${BRAND.accentBorder}`,
-                boxShadow: "0 20px 60px rgba(107,63,160,0.1)",
-                maxWidth: 420,
-                margin: "0 auto",
-              }}
-            >
-              <Image
-                src={DIRECTOR.photo}
-                alt={`${DIRECTOR.name} — Director of Brindavan Accounts`}
-                width={420}
-                height={520}
-                sizes="(min-width: 480px) 420px, calc(100vw - 48px)"
-                style={{ width: "100%", height: "auto", display: "block", objectFit: "cover" }}
-              />
-            </div>
-            <div style={{ textAlign: "center", marginTop: 16 }}>
-              <p className="font-sans text-base font-semibold" style={{ color: BRAND.dark }}>
-                {HOME_ABOUT.directorName}
-              </p>
-              <p className="font-sans text-[13px]" style={{ color: BRAND.muted, marginTop: 2, lineHeight: 1.5 }}>
-                {HOME_ABOUT.directorTitle} · {HOME_ABOUT.directorSummary}
-              </p>
-              <p className="font-sans text-xs font-medium" style={{ color: BRAND.accent, marginTop: 4 }}>
-                {HOME_ABOUT.directorAward}
-              </p>
-            </div>
+    <section className="relative bg-white px-6 py-[100px] md:py-[160px]">
+      <div className="mx-auto max-w-page">
+        <div className="grid items-end gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20">
+          <ScrollReveal>
+            <p className="eyebrow">{HOME_ABOUT.eyebrow}</p>
+            <h2 className="display-lg mt-6 text-ink">
+              {HOME_ABOUT.titlePrefix}{" "}
+              <em className="whitespace-nowrap font-serif not-italic text-signal">{HOME_ABOUT.titleEmphasis}</em>{" "}
+              {HOME_ABOUT.titleSuffix}
+            </h2>
           </ScrollReveal>
-          <ScrollReveal delay={0.25} dir="right" stiff={65} damp={10}>
-            <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
-              {HOME_STATS.map((s, i) => (
-                <StatCard key={i} stat={s} />
-              ))}
-            </div>
+
+          <ScrollReveal dir="flip" delay={0.1} stiff={55} damp={11}>
+            <figure className="card-lift overflow-hidden p-2">
+              <div className="overflow-hidden rounded-[12px]">
+                <div ref={photoRef} style={{ willChange: "transform" }}>
+                  <Image
+                    src={DIRECTOR.photo}
+                    alt={`${DIRECTOR.name} — Director of Brindavan Accounts`}
+                    width={420}
+                    height={520}
+                    sizes="(min-width: 1024px) 420px, calc(100vw - 48px)"
+                    className="warm-grade block h-auto w-full object-cover"
+                    style={{ aspectRatio: "420 / 440", objectPosition: "center 20%" }}
+                  />
+                </div>
+              </div>
+              <figcaption className="px-4 pb-4 pt-5">
+                <p className="font-sans text-[23px] font-medium leading-tight text-ink">{HOME_ABOUT.directorName}</p>
+                <p className="mt-1.5 font-sans text-[14px] leading-[1.45] tracking-[0.02em] text-ink-soft">
+                  {HOME_ABOUT.directorTitle} · {HOME_ABOUT.directorSummary}
+                </p>
+                <p className="mt-3 inline-flex rounded-full bg-linen px-3 py-1.5 font-sans text-[12px] font-medium tracking-[0.03em] text-signal-ink">
+                  {HOME_ABOUT.directorAward}
+                </p>
+              </figcaption>
+            </figure>
           </ScrollReveal>
         </div>
+
+        <DepthStage className="mt-20 grid grid-cols-2 border-t border-sand md:mt-28 lg:grid-cols-4" tilt={18}>
+          {HOME_STATS.map((stat, i) => (
+            <div
+              key={stat.label}
+              className={`border-sand py-8 pr-4 md:py-10 ${i % 2 === 1 ? "border-l pl-5 md:pl-8" : ""} ${i >= 2 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l lg:pl-8" : ""}`}
+            >
+              <div
+                className={`tnum font-sans font-medium leading-[0.9] ${stat.filled ? "text-signal" : "text-ink"}`}
+                style={{ fontSize: "clamp(3.25rem, 7.4vw, 6.625rem)" }}
+              >
+                <AnimatedNumber value={stat.end} duration={1800} />
+                {stat.suffix}
+              </div>
+              <p className="mt-4 whitespace-pre-line font-sans text-[14px] font-medium leading-[1.4] tracking-[0.03em] text-ink-soft">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </DepthStage>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { publicPageMetadata } from "@/lib/seo";
 import { Hero } from "@/components/home/Hero";
+import { ServiceMarquee } from "@/components/home/ServiceMarquee";
 import { AboutMetrics } from "@/components/home/AboutMetrics";
 import { Accreditations } from "@/components/home/Accreditations";
 import { ProblemSection } from "@/components/home/ProblemSection";
@@ -19,6 +20,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <ServiceMarquee />
       <AboutMetrics />
       <Accreditations />
       <ProblemSection />
