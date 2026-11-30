@@ -2,24 +2,30 @@
 
 import { useCallback, useRef, type CSSProperties } from "react";
 import Link from "next/link";
-import { LoopVideo } from "@/components/ui/LoopVideo";
+import dynamic from "next/dynamic";
 import { useStickyProgress } from "@/hooks/useStickyProgress";
 import { HOME_HERO } from "@/data/homepage";
+
+// three.js loads in the browser only, after the headline has painted.
+const DiscCascade = dynamic(() => import("@/components/three/DiscCascade").then((m) => m.DiscCascade), { ssr: false });
 
 const d = (ms: number) => ({ "--enter-delay": `${ms}ms` }) as CSSProperties;
 
 /**
- * Full-bleed cinematic hero: a Higgsfield-rendered loop of violet and orchid
- * discs. As the visitor scrolls, the film pulls back into a rounded frame and
- * the headline lifts away.
+ * Full-bleed cinematic hero: a real-time column of violet-to-orchid discs
+ * flipping in a cascade (after Jeton's hero). As the visitor scrolls, the
+ * stage pulls back into a rounded frame, the discs fan out and the headline
+ * lifts away.
  */
 export function Hero() {
   const frameRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
+  const spreadRef = useRef(0);
 
   const ref = useStickyProgress<HTMLElement>(
     useCallback((p: number) => {
       const e = 1 - Math.pow(1 - p, 2);
+      spreadRef.current = p;
       if (frameRef.current) {
         const inset = e * 5;
         frameRef.current.style.clipPath = `inset(${inset * 1.4}% ${inset}% ${inset * 1.4}% ${inset}% round ${e * 32}px)`;
@@ -36,16 +42,21 @@ export function Hero() {
     <section ref={ref} className="relative h-[170svh] bg-white" aria-label="Introduction">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div ref={frameRef} className="absolute inset-0 will-change-transform" style={{ clipPath: "inset(0% round 0px)" }}>
-          <LoopVideo src="/media/hero-helix" poster="/media/hero-helix-2560.webp" className="absolute inset-0 h-full w-full" />
+          <div
+            aria-hidden
+            className="absolute inset-0"
+            style={{ background: "radial-gradient(120% 90% at 78% 20%, #E9C9F2 0%, rgba(233,201,242,0) 60%), linear-gradient(155deg, #C3A6EE 0%, #CFA2E6 48%, #E6ADDD 100%)" }}
+          />
           {/* Violet wash keeps white type legible over the pastel render. */}
           <div
             aria-hidden
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(34,17,61,0.18) 0%, rgba(34,17,61,0) 30%), linear-gradient(25deg, rgba(88,56,170,0.62) 0%, rgba(120,88,192,0.28) 38%, rgba(120,88,192,0) 62%)",
+                "linear-gradient(180deg, rgba(34,17,61,0.12) 0%, rgba(34,17,61,0) 25%), linear-gradient(25deg, rgba(88,56,170,0.55) 0%, rgba(120,88,192,0.22) 35%, rgba(120,88,192,0) 55%)",
             }}
           />
+          <DiscCascade progressRef={spreadRef} className="enter absolute inset-0" />
 
           <div ref={copyRef} className="absolute inset-x-0 bottom-0 z-[2] px-6 pb-28 md:pb-24">
             <div className="mx-auto flex max-w-page flex-col gap-8 md:flex-row md:items-end md:justify-between">
