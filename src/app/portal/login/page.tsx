@@ -6,6 +6,7 @@ import { Icon, type IconName } from "@/components/dashboard/icons";
 import { PortalLoginForm } from "@/components/portal/PortalLoginForm";
 import { LOGO_SRC } from "@/lib/constants";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { isPortalDemoEnabled } from "@/lib/portal-demo";
 
 export const metadata: Metadata = {
   title: "Portal Login",
@@ -30,39 +31,36 @@ export default async function PortalLoginPage() {
 
   return (
     <div className="grid min-h-dvh bg-canvas font-sans lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-      {/* Brand panel: always deep purple so it reads the same in light and dark. */}
-      <aside className="relative hidden overflow-hidden bg-[#2A1747] p-12 text-white lg:flex lg:flex-col lg:justify-between">
-        <div
-          aria-hidden
-          className="absolute inset-0 opacity-[0.08]"
-          style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.9) 1px, transparent 1.2px)", backgroundSize: "24px 24px" }}
-        />
+      {/* Brand panel: glass vault visual (Higgsfield) under the portal promise. */}
+      <aside className="relative hidden overflow-hidden bg-[#22113D] p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-12">
+        <Image src="/media/portal/vault-1120.webp" alt="" fill priority sizes="55vw" className="object-cover object-[50%_70%] opacity-90" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#22113D]/85 via-[#22113D]/25 to-[#22113D]/90" />
 
         <Link href="/" className="relative inline-flex w-fit items-center rounded-xl bg-white px-4 py-2.5 shadow-elev-2">
           <Image src={LOGO_SRC} alt="Brindavan Accounts" width={150} height={40} priority className="h-8 w-auto" style={{ width: "auto" }} />
         </Link>
 
         <div className="relative max-w-lg">
-          <p className="enter text-xs font-semibold uppercase tracking-[0.2em] text-[#D9C6F2]">Client portal</p>
-          <h2 className="enter mt-4 text-[clamp(2rem,3.2vw,2.75rem)] font-bold leading-[1.1] tracking-[-0.025em]" style={{ "--enter-delay": "80ms" } as React.CSSProperties}>
-            Your books, filings and documents, <em className="font-serif font-normal italic text-[#E5D5FA]">in one secure place.</em>
+          <p className="enter text-xs font-semibold uppercase tracking-[0.2em] text-[#E5B8F2]">Client portal</p>
+          <h2 className="enter mt-3 text-[clamp(2rem,3.2vw,2.9rem)] font-medium leading-[1.04] tracking-[-0.02em]" style={{ "--enter-delay": "80ms" } as React.CSSProperties}>
+            Your books, filings and documents, <span className="text-[#E9C8F7]">in one secure place.</span>
           </h2>
-          <ul className="mt-10 space-y-5">
+          <ul className="mt-7 grid gap-2.5 xl:grid-cols-3 short:mt-5">
             {ASSURANCES.map((item, index) => (
-              <li key={item.title} className="enter flex gap-4" style={{ "--enter-delay": `${200 + index * 90}ms` } as React.CSSProperties}>
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 ring-1 ring-white/15">
-                  <Icon name={item.icon} size={18} />
+              <li
+                key={item.title}
+                className="enter rounded-2xl bg-white/10 p-3.5 ring-1 ring-white/15 backdrop-blur-md"
+                style={{ "--enter-delay": `${200 + index * 90}ms` } as React.CSSProperties}
+              >
+                <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/15">
+                  <Icon name={item.icon} size={16} />
                 </span>
-                <span>
-                  <span className="block text-sm font-semibold">{item.title}</span>
-                  <span className="mt-0.5 block text-sm leading-6 text-white/70">{item.body}</span>
-                </span>
+                <span className="mt-2.5 block text-[13.5px] font-semibold">{item.title}</span>
+                <span className="mt-1 block text-[12.5px] leading-5 text-white/70 short:hidden">{item.body}</span>
               </li>
             ))}
           </ul>
         </div>
-
-        <p className="relative text-xs text-white/50">Brindavan Lian Meng Pte Ltd · Singapore</p>
       </aside>
 
       <main className="flex flex-col px-6 py-10 sm:px-10">
@@ -75,9 +73,22 @@ export default async function PortalLoginPage() {
             Back to website
           </Link>
         </div>
-        <div className="flex flex-1 items-center justify-center py-12">
+        <div className="flex flex-1 items-center justify-center py-12 short:py-4">
           <div className="w-full max-w-sm">
             <PortalLoginForm />
+            {isPortalDemoEnabled() && (
+              <Link
+                href="/portal/demo"
+                className="focus-ring mt-6 flex items-center gap-3 rounded-2xl bg-gradient-to-r from-[#F1EAFD] to-[#FBEAF8] p-3.5 ring-1 ring-[#EADFF8] transition hover:ring-[#7858C0]"
+              >
+                <Image src="/media/portal/assistant-64.webp" alt="" width={40} height={40} className="h-10 w-10" />
+                <span className="flex-1">
+                  <span className="block text-sm font-semibold text-[#22113D]">Preview the new portal</span>
+                  <span className="block text-xs text-[#64567A]">Explore it with sample data, no sign-in needed</span>
+                </span>
+                <Icon name="chevronRight" size={18} />
+              </Link>
+            )}
           </div>
         </div>
       </main>

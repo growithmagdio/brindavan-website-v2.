@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
+import { Assistant } from "@/components/assistant/AssistantWidget";
 import { getPublicSiteUrl } from "@/lib/env";
 import { organizationJsonLd } from "@/lib/structured-data";
 import "./globals.css";
@@ -63,6 +64,7 @@ export default function RootLayout({
         <Nav />
         {children}
         <Footer />
+        <Assistant />
       </body>
     </html>
   );

@@ -609,3 +609,45 @@ body:not(:has(.portal-root)) :is(.font-semibold, .font-bold, .font-extrabold) {
 .cta-glass:hover {
   background: rgba(255, 255, 255, 0.24);
 }
+
+/* ---------- Client portal (demo + live) ---------- */
+@keyframes cp-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cp-pop {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cp-slide {
+  from { transform: translateX(-24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes cp-shimmer {
+  0% { opacity: 0.55; }
+  50% { opacity: 1; }
+  100% { opacity: 0.55; }
+}
+.cp-enter { animation: cp-enter 0.6s var(--ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1)) both; }
+.cp-pop, .cp-toast { animation: cp-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.cp-slide { animation: cp-slide 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.cp-shimmer { animation: cp-shimmer 0.9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cp-enter, .cp-pop, .cp-toast, .cp-slide, .cp-shimmer { animation: none; }
+}
+
+/* Assistant typing dots */
+.vani-typing i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #b9a6dc;
+  animation: vani-dot 1s ease-in-out infinite;
+}
+.vani-typing i:nth-child(2) { animation-delay: 0.15s; }
+.vani-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes vani-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.6; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
