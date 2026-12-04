@@ -1,92 +1,138 @@
 "use client";
 
 import { useState, useTransition, type FormEvent } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Alert, buttonSizes, buttonStyles, fieldLabelStyles, inputStyles } from "@/components/dashboard/ui";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { DEMO_LOGIN } from "@/lib/portal-demo";
 
-export function PortalLoginForm() {
+
+function safeNext(candidate: string | null) {
+  return candidate && candidate.startsWith("/portal") && !candidate.startsWith("//") ? candidate : "/portal";
+}
+
+export function PortalLoginForm({ demoEnabled = false }: { demoEnabled?: boolean }) {
+  const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") || "/portal";
+  const next = safeNext(searchParams.get("next"));
+  const [mode, setMode] = useState<"signin" | "forgot">("signin");
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [show, setShow] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const [supabase] = useState(() => createSupabaseBrowserClient());
 
-  function buildRedirectTo() {
-    if (typeof window === "undefined") {
-      return "";
-    }
-
-    const callbackUrl = new URL("/auth/callback", window.location.origin);
-    callbackUrl.searchParams.set("next", next);
-    return callbackUrl.toString();
-  }
-
-  function sendMagicLink(event?: FormEvent) {
-    event?.preventDefault();
+  function signIn(event: FormEvent) {
+    event.preventDefault();
     startTransition(async () => {
       setError(null);
       setNotice(null);
-
-      const trimmedEmail = email.trim();
-      if (!trimmedEmail) {
-        setError("Enter the email address linked to your portal access.");
+      const trimmed = email.trim().toLowerCase();
+      if (!trimmed || !password) {
+        setError("Enter the email and password given to you by Brindavan.");
         return;
       }
 
-      const { error: signInError } = await supabase.auth.signInWithOtp({
-        email: trimmedEmail,
-        options: {
-          emailRedirectTo: buildRedirectTo(),
-        },
-      });
+      if (demoEnabled && trimmed === DEMO_LOGIN.email && password === DEMO_LOGIN.password) {
+        router.push("/portal/demo");
+        return;
+      }
 
+      const { error: signInError } = await supabase.auth.signInWithPassword({ email: trimmed, password });
       if (signInError) {
-        setError(signInError.message);
+        // One message for every failure, so the form never reveals which emails have accounts.
+        setError("That email and password don't match an active portal account. Check them and try again, or reset your password.");
         return;
       }
-
-      setNotice("Check your email — we’ve sent you a secure sign-in link.");
+      router.replace(next);
+      router.refresh();
     });
   }
 
-  function continueWithGoogle() {
+  function sendReset(event: FormEvent) {
+    event.preventDefault();
     startTransition(async () => {
       setError(null);
-
-      const { error: oauthError } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: buildRedirectTo(),
-        },
-      });
-
-      if (oauthError) {
-        setError(oauthError.message);
+      setNotice(null);
+      const trimmed = email.trim().toLowerCase();
+      if (!trimmed) {
+        setError("Enter the email address linked to your portal account.");
+        return;
       }
+      const callback = new URL("/auth/callback", window.location.origin);
+      callback.searchParams.set("next", "/portal/reset-password");
+      await supabase.auth.resetPasswordForEmail(trimmed, { redirectTo: callback.toString() });
+      // Same answer whether or not the account exists.
+      setNotice("If that email has a portal account, we've sent instructions to set a new password. The link works once and expires in an hour.");
     });
   }
 
   return (
     <div className="enter">
-      <h1 className="font-sans text-2xl font-bold tracking-[-0.02em] text-fg">Sign in to your portal</h1>
-      <p className="mt-2 font-sans text-sm leading-6 text-fg-muted">We&apos;ll email you a secure one-time link. No password to remember.</p>
+      <h1 className="font-sans text-2xl font-bold tracking-[-0.02em] text-fg">{mode === "signin" ? "Sign in to your portal" : "Reset your password"}</h1>
+      <p className="mt-2 font-sans text-sm leading-6 text-fg-muted">
+        {mode === "signin"
+          ? "Use the email and password your Brindavan accountant set up for you."
+          : "Enter your portal email and we'll send you instructions to choose a new password."}
+      </p>
 
-      <form className="mt-8 space-y-4" onSubmit={sendMagicLink} noValidate>
+      <form className="mt-8 space-y-4" onSubmit={mode === "signin" ? signIn : sendReset} noValidate>
         <label className="block">
           <span className={fieldLabelStyles}>Email</span>
           <input
             type="email"
-            autoComplete="email"
+            autoComplete="username"
             inputMode="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             className={`${inputStyles} h-11`}
             placeholder="name@company.com"
+            required
           />
         </label>
+
+        {mode === "signin" && (
+          <div>
+            <div className="flex items-center justify-between">
+              <label htmlFor="portal-password" className={fieldLabelStyles}>
+                Password
+              </label>
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("forgot");
+                  setError(null);
+                  setNotice(null);
+                }}
+                className="mb-1.5 font-sans text-xs font-semibold text-primary underline-offset-2 hover:underline"
+              >
+                Forgot password?
+              </button>
+            </div>
+            <div className="relative">
+              <input
+                id="portal-password"
+                type={show ? "text" : "password"}
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                className={`${inputStyles} h-11 pr-16`}
+                placeholder="Your password"
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShow((s) => !s)}
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 font-sans text-xs font-semibold text-fg-muted hover:text-fg"
+                aria-label={show ? "Hide password" : "Show password"}
+              >
+                {show ? "Hide" : "Show"}
+              </button>
+            </div>
+          </div>
+        )}
 
         {notice ? <Alert tone="success">{notice}</Alert> : null}
         {error ? <Alert tone="danger">{error}</Alert> : null}
@@ -95,32 +141,32 @@ export function PortalLoginForm() {
           {isPending ? (
             <>
               <span aria-hidden className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-              Sending...
+              {mode === "signin" ? "Signing in..." : "Sending..."}
             </>
+          ) : mode === "signin" ? (
+            "Sign in"
           ) : (
-            "Send Magic Link"
+            "Send reset instructions"
           )}
         </button>
+
+        {mode === "forgot" && (
+          <button
+            type="button"
+            onClick={() => {
+              setMode("signin");
+              setError(null);
+              setNotice(null);
+            }}
+            className="w-full font-sans text-sm font-semibold text-primary underline-offset-2 hover:underline"
+          >
+            Back to sign in
+          </button>
+        )}
       </form>
 
-      <div className="my-6 flex items-center gap-3">
-        <div className="h-px flex-1 bg-line" />
-        <span className="font-sans text-2xs font-semibold uppercase tracking-[0.16em] text-fg-subtle">or</span>
-        <div className="h-px flex-1 bg-line" />
-      </div>
-
-      <button type="button" onClick={continueWithGoogle} disabled={isPending} className={`${buttonStyles.secondary} ${buttonSizes.lg} w-full`}>
-        <svg aria-hidden width="18" height="18" viewBox="0 0 48 48">
-          <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
-          <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
-          <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
-          <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
-        </svg>
-        Continue with Google
-      </button>
-
       <p className="mt-8 font-sans text-xs leading-5 text-fg-subtle">
-        Don&apos;t have access yet? Your Brindavan accountant can invite you. Write to{" "}
+        Portal accounts are created by Brindavan for existing clients only. Need access? Write to{" "}
         <a href="mailto:info@brindavanaccounts.com" className="font-medium text-primary underline-offset-2 hover:underline">
           info@brindavanaccounts.com
         </a>

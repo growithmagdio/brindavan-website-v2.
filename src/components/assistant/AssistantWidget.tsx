@@ -40,10 +40,12 @@ export function Assistant() {
   if (process.env.NEXT_PUBLIC_CHAT_PROVIDER === "voiceflow" && process.env.NEXT_PUBLIC_VOICEFLOW_PROJECT_ID) {
     return <VoiceflowLoader projectId={process.env.NEXT_PUBLIC_VOICEFLOW_PROJECT_ID} />;
   }
-  return <AssistantWidget onPortal={Boolean(pathname?.startsWith("/portal"))} portalDemo={pathname === "/portal/demo"} />;
+  // Sign-in and password pages keep the robot but skip the auto-greeting so it never covers the form.
+  const quiet = pathname === "/portal/login" || pathname === "/portal/reset-password";
+  return <AssistantWidget key={quiet ? "quiet" : "talk"} onPortal={Boolean(pathname?.startsWith("/portal"))} portalDemo={pathname === "/portal/demo"} quiet={quiet} />;
 }
 
-function AssistantWidget({ onPortal, portalDemo }: { onPortal: boolean; portalDemo: boolean }) {
+function AssistantWidget({ onPortal, portalDemo, quiet = false }: { onPortal: boolean; portalDemo: boolean; quiet?: boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<Tab>("home");
@@ -57,6 +59,8 @@ function AssistantWidget({ onPortal, portalDemo }: { onPortal: boolean; portalDe
   const scroller = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const flowRef = useRef<Flow>(null);
+  // Website and portal pop their own greeting, so it shows in both places.
+  const greetKey = onPortal ? "vani-greet-portal" : "vani-greet-site";
 
   const add = useCallback((m: Omit<Msg, "id">) => setMsgs((all) => [...all, { ...m, id: ++idRef.current }]), []);
   const bot = useCallback(
@@ -72,26 +76,26 @@ function AssistantWidget({ onPortal, portalDemo }: { onPortal: boolean; portalDe
 
   // Greeting bubble once per session.
   useEffect(() => {
-    if (open) return;
+    if (open || quiet) return;
     let dismissed = false;
     try {
-      dismissed = sessionStorage.getItem("vani-greet") === "1";
+      dismissed = sessionStorage.getItem(greetKey) === "1";
     } catch {
       /* storage blocked */
     }
     if (dismissed) return;
-    const t = window.setTimeout(() => setGreet(true), 4000);
+    const t = window.setTimeout(() => setGreet(true), 2500);
     return () => window.clearTimeout(t);
-  }, [open]);
+  }, [open, greetKey, quiet]);
 
-  const dismissGreet = () => {
+  const dismissGreet = useCallback(() => {
     setGreet(false);
     try {
-      sessionStorage.setItem("vani-greet", "1");
+      sessionStorage.setItem(greetKey, "1");
     } catch {
       /* storage blocked */
     }
-  };
+  }, [greetKey]);
 
   useEffect(() => {
     scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "smooth" });
@@ -281,7 +285,7 @@ function AssistantWidget({ onPortal, portalDemo }: { onPortal: boolean; portalDe
     };
     window.addEventListener("brindavan-assistant", onOpen);
     return () => window.removeEventListener("brindavan-assistant", onOpen);
-  }, [startConversation, startFlow]);
+  }, [dismissGreet, startConversation, startFlow]);
 
   const expectsText = !flow || ["name", "email", "phone", "company", "message"].includes(flow.step);
   const placeholder = flow
@@ -530,7 +534,7 @@ function AssistantWidget({ onPortal, portalDemo }: { onPortal: boolean; portalDe
       )}
 
       {greet && !open && (
-        <div className="cp-pop relative max-w-[260px] rounded-[18px] rounded-br-[6px] bg-white p-3.5 pr-8 shadow-[0_18px_40px_-16px_rgba(34,17,61,0.45)] ring-1 ring-[#EEE6F8]">
+        <div className="vani-bubble relative max-w-[260px] rounded-[18px] rounded-br-[6px] bg-white p-3.5 pr-8 shadow-[0_18px_40px_-16px_rgba(34,17,61,0.45)] ring-1 ring-[#EEE6F8]">
           <button type="button" onClick={dismissGreet} className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full text-[#9D93B0] hover:bg-[#F4EEFC]" aria-label="Dismiss">
             <PIcon name="close" size={13} />
           </button>
@@ -559,12 +563,13 @@ function AssistantWidget({ onPortal, portalDemo }: { onPortal: boolean; portalDe
         }}
         aria-expanded={open}
         aria-label={open ? "Close chat" : `Chat with ${NAME}`}
-        className="vani-trigger group relative grid h-[64px] w-[64px] place-items-center rounded-full bg-gradient-to-br from-[#7858C0] to-[#D060D0] p-[3px] shadow-[0_16px_34px_-10px_rgba(120,88,192,0.75)] transition duration-500 hover:-translate-y-0.5 hover:scale-105"
+        className="vani-trigger vani-pop-in group relative grid h-[64px] w-[64px] place-items-center rounded-full bg-gradient-to-br from-[#7858C0] to-[#D060D0] p-[3px] shadow-[0_16px_34px_-10px_rgba(120,88,192,0.75)] transition duration-500 hover:-translate-y-0.5 hover:scale-105"
       >
         <span className="grid h-full w-full place-items-center rounded-full bg-[#F7F2FD]">
           {open ? <PIcon name="close" size={22} className="text-[#6747B3]" /> : <Image src={AVATAR} alt="" width={50} height={50} className="h-[50px] w-[50px] transition duration-500 group-hover:rotate-[-8deg]" />}
         </span>
         {!open && <span className="absolute -right-0.5 -top-0.5 h-4 w-4 rounded-full border-2 border-white bg-[#2FBF71]" />}
+        {!open && greet && <span aria-hidden className="vani-ring pointer-events-none absolute inset-0 rounded-full" />}
       </button>
     </div>
   );

@@ -5,3 +5,6 @@
 export function isPortalDemoEnabled() {
   return process.env.NEXT_PUBLIC_PORTAL_DEMO === "true";
 }
+
+/** Preview-only credentials shown on the login page: they open /portal/demo and never reach Supabase. */
+export const DEMO_LOGIN = { email: "demo@orchidbay.example", password: "Preview2026!" } as const;

@@ -651,3 +651,64 @@ body:not(:has(.portal-root)) :is(.font-semibold, .font-bold, .font-extrabold) {
   0%, 60%, 100% { transform: translateY(0); opacity: 0.6; }
   30% { transform: translateY(-4px); opacity: 1; }
 }
+
+/* Assistant pop-in */
+@keyframes vani-pop-in {
+  0% { transform: scale(0.2); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  80% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+@keyframes vani-bubble {
+  0% { transform: translateY(14px) scale(0.85); opacity: 0; transform-origin: bottom right; }
+  70% { transform: translateY(-3px) scale(1.02); opacity: 1; }
+  100% { transform: none; }
+}
+@keyframes vani-ring {
+  0% { box-shadow: 0 0 0 0 rgba(208, 96, 208, 0.55); }
+  100% { box-shadow: 0 0 0 18px rgba(208, 96, 208, 0); }
+}
+.vani-pop-in { animation: vani-pop-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both; }
+.vani-bubble { animation: vani-bubble 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: bottom right; }
+.vani-ring { animation: vani-ring 1.8s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .vani-pop-in, .vani-bubble, .vani-ring { animation: none; }
+}
+
+/* Sign-in and password pages always keep the light Brindavan look, even when the portal is in dark mode. */
+.portal-root .force-light {
+  color-scheme: light;
+  --canvas: 255 255 255;
+  --surface: 255 255 255;
+  --surface-2: 249 248 252;
+  --surface-3: 241 238 246;
+  --line: 236 233 241;
+  --line-strong: 221 216 230;
+  --fg: 22 19 29;
+  --fg-muted: 87 83 106;
+  --fg-subtle: 117 113 136;
+  --primary: 107 63 160;
+  --primary-solid: 107 63 160;
+  --primary-hover: 90 50 140;
+  --primary-soft: 245 240 250;
+  --primary-soft-fg: 87 50 133;
+  --ring: 139 95 192;
+  --success: 3 135 75;
+  --success-soft: 236 251 243;
+  --warning: 181 84 8;
+  --warning-soft: 255 247 235;
+  --danger: 200 40 30;
+  --danger-soft: 254 242 241;
+  --series-1: 107 63 160;
+  --series-2: 14 154 108;
+  --series-3: 228 96 44;
+  --status-good: 12 163 12;
+  --status-warning: 250 178 25;
+  --status-critical: 208 59 59;
+  --grid: 238 235 243;
+  --axis: 205 199 216;
+  --shadow-color: 22 16 36;
+}
+body:has(.force-light) {
+  background: #fff;
+}
