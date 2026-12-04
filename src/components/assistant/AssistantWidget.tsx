@@ -40,12 +40,12 @@ export function Assistant() {
   if (process.env.NEXT_PUBLIC_CHAT_PROVIDER === "voiceflow" && process.env.NEXT_PUBLIC_VOICEFLOW_PROJECT_ID) {
     return <VoiceflowLoader projectId={process.env.NEXT_PUBLIC_VOICEFLOW_PROJECT_ID} />;
   }
-  // Sign-in and password pages keep the robot but skip the auto-greeting so it never covers the form.
-  const quiet = pathname === "/portal/login" || pathname === "/portal/reset-password";
-  return <AssistantWidget key={quiet ? "quiet" : "talk"} onPortal={Boolean(pathname?.startsWith("/portal"))} portalDemo={pathname === "/portal/demo"} quiet={quiet} />;
+  // Remounting per area makes Vani pop again when moving between the website, the sign-in pages and the portal.
+  const area = !pathname?.startsWith("/portal") ? "site" : pathname === "/portal/login" || pathname === "/portal/reset-password" ? "login" : "portal";
+  return <AssistantWidget key={area} onPortal={area !== "site"} portalDemo={pathname === "/portal/demo"} />;
 }
 
-function AssistantWidget({ onPortal, portalDemo, quiet = false }: { onPortal: boolean; portalDemo: boolean; quiet?: boolean }) {
+function AssistantWidget({ onPortal, portalDemo }: { onPortal: boolean; portalDemo: boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<Tab>("home");
@@ -59,8 +59,8 @@ function AssistantWidget({ onPortal, portalDemo, quiet = false }: { onPortal: bo
   const scroller = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const flowRef = useRef<Flow>(null);
-  // Website and portal pop their own greeting, so it shows in both places.
-  const greetKey = onPortal ? "vani-greet-portal" : "vani-greet-site";
+  // The greeting pops once per page load (and per area); closing it or opening the chat stops it for this page.
+  const greetDone = useRef(false);
 
   const add = useCallback((m: Omit<Msg, "id">) => setMsgs((all) => [...all, { ...m, id: ++idRef.current }]), []);
   const bot = useCallback(
@@ -74,28 +74,24 @@ function AssistantWidget({ onPortal, portalDemo, quiet = false }: { onPortal: bo
     [add],
   );
 
-  // Greeting bubble once per session.
+  // Greeting bubble pops 2.5 s after the page loads.
   useEffect(() => {
-    if (open || quiet) return;
-    let dismissed = false;
-    try {
-      dismissed = sessionStorage.getItem(greetKey) === "1";
-    } catch {
-      /* storage blocked */
+    if (open) {
+      greetDone.current = true;
+      return;
     }
-    if (dismissed) return;
-    const t = window.setTimeout(() => setGreet(true), 2500);
+    if (greetDone.current) return;
+    const t = window.setTimeout(() => {
+      greetDone.current = true;
+      setGreet(true);
+    }, 2500);
     return () => window.clearTimeout(t);
-  }, [open, greetKey, quiet]);
+  }, [open]);
 
   const dismissGreet = useCallback(() => {
+    greetDone.current = true;
     setGreet(false);
-    try {
-      sessionStorage.setItem(greetKey, "1");
-    } catch {
-      /* storage blocked */
-    }
-  }, [greetKey]);
+  }, []);
 
   useEffect(() => {
     scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "smooth" });
