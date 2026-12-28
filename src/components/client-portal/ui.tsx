@@ -1,5 +1,6 @@
 "use client";
 
+import { createPortal } from "react-dom";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { PIcon } from "./icons";
 
@@ -117,8 +118,9 @@ export function Modal({ open, onClose, title, children, wide = false }: { open: 
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
-  if (!open) return null;
-  return (
+  if (!open || typeof document === "undefined") return null;
+  // Rendered into <body> so no animated (transformed) parent can trap the fixed overlay.
+  return createPortal(
     <div className="fixed inset-0 z-[1100] flex items-end justify-center bg-[#22113D]/40 p-3 backdrop-blur-[3px] sm:items-center" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div role="dialog" aria-modal="true" aria-label={title} className={`cp-pop max-h-[92dvh] w-full overflow-y-auto rounded-[22px] bg-white p-5 shadow-2xl sm:p-7 ${wide ? "max-w-[760px]" : "max-w-[540px]"}`}>
         <div className="mb-5 flex items-start justify-between gap-4">
@@ -129,7 +131,8 @@ export function Modal({ open, onClose, title, children, wide = false }: { open: 
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

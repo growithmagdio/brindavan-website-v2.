@@ -105,23 +105,23 @@ export function respond(raw: string, onPortal: boolean): Reply {
   if (onPortal || has(t, ["portal", "upload", "login", "log in", "sign in", "password"])) {
     if (has(t, ["upload", "send document", "submit", "dropbox"]))
       return {
-        text: "Open Client Uploads, drag your files in (PDF, Excel, Word, CSV, images or ZIP, up to 50 MB each), pick a folder and you're done. Each file is virus-scanned and your accountant is notified automatically.",
-        chips: [{ label: "Go to Client Uploads", action: "nav:uploads" }],
+        text: "Open Send Documents and drag your files in, or click to choose them (PDF, Word, Excel, CSV, images or ZIP, up to 100 MB each). They go straight into your company's Client Uploads folder for the Brindavan team.",
+        chips: [{ label: "Go to Send Documents", action: "nav:uploads" }],
         nav: undefined,
       };
     if (has(t, ["where", "find", "document", "file", "folder", "statement", "certificate", "acra", "xbrl"]))
       return {
-        text: "Everything Brindavan files for you is in Master Files: ACRA Filings, Bank Statements & Advices, Client Service Agreements, Share Certificates, Tax Master and XBRL.",
-        chips: [{ label: "Open Master Files", action: "nav:files" }],
+        text: "Everything Brindavan keeps for your company is in Company Files, in the same folders as before (ACRA filings, bank statements, agreements, tax and more). Open a folder and click Download on any file.",
+        chips: [{ label: "Open Company Files", action: "nav:files" }],
       };
     if (has(t, ["deadline", "due", "date", "eci", "form c", "annual return", "agm", "gst"]))
       return {
-        text: "Your filing dates are worked out from your financial year end. Compliance Dates shows the next 12 months, and the portal emails you 30, 14 and 7 days before each one.",
-        chips: [{ label: "See my dates", action: "nav:compliance" }],
+        text: "Your filing dates depend on your financial year end. Our Compliance Dates page lists the main deadlines, and your accountant can confirm the exact dates for your company.",
+        chips: [{ label: "See compliance dates", action: "nav:compliance" }],
       };
     if (has(t, ["login", "log in", "sign in", "password", "access", "link"]))
       return {
-        text: "The portal uses a secure one-time link instead of a password. Enter your email on the sign-in page and click the link we send you. If it doesn't arrive in a few minutes, check spam or ask your accountant to re-send your invite.",
+        text: "Sign in with the email Brindavan registered for you and your password. Forgot it? Click \"Forgot password\" on the sign-in page and we'll email you a link to set a new one. If the email doesn't arrive in a few minutes, check spam or ask your accountant to re-send your invite.",
       };
   }
 

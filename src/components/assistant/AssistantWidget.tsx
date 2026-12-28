@@ -227,7 +227,7 @@ function AssistantWidget({ onPortal, portalDemo }: { onPortal: boolean; portalDe
         if (path === "/portal/demo") window.location.hash = id;
         else if (id === "compliance") router.push("/resources/compliance-dates");
         else if (path === "/portal") window.location.hash = id;
-        else if (path === "/portal/admin") window.location.hash = id === "files" ? "companies" : "clients";
+        else if (path === "/portal/admin") window.location.hash = "companies";
         else router.push(`/portal/demo#${id}`);
         return bot({ text: "Opened it for you. Anything else?" }, 400);
       }

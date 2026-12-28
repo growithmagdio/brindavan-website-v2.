@@ -172,7 +172,7 @@ export function Uploader({ onDone }: { onDone?: () => void }) {
   const [items, setItems] = useState<UploadState[]>([]);
   const input = useRef<HTMLInputElement>(null);
 
-  async function uploadOne(file: File, index: number) {
+  async function uploadOne(file: File, index: number): Promise<boolean> {
     const set = (patch: Partial<UploadState>) => setItems((list) => list.map((u, i) => (i === index ? { ...u, ...patch } : u)));
     try {
       const { uploadUrl } = await getJson<{ uploadUrl: string }>("/api/portal/upload", {
@@ -188,10 +188,13 @@ export function Uploader({ onDone }: { onDone?: () => void }) {
         xhr.onerror = () => reject(new Error("Upload failed, check your connection"));
         xhr.send(file);
       });
-      await getJson("/api/portal/upload/complete", { method: "POST", body: JSON.stringify({ fileId: result.id }) });
+      // The file is already in Drive; this only records it in the activity log, so a failure here is not an upload failure.
+      await fetch("/api/portal/upload/complete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fileId: result.id }) }).catch(() => null);
       set({ status: "done", progress: 100 });
+      return true;
     } catch (err) {
       set({ status: "error", message: err instanceof Error ? err.message : "Upload failed" });
+      return false;
     }
   }
 
@@ -207,10 +210,13 @@ export function Uploader({ onDone }: { onDone?: () => void }) {
     if (!picked.length) return;
     const start = items.length;
     setItems((l) => [...l, ...picked.map((f) => ({ name: f.name, progress: 0, status: "uploading" as const }))]);
-    for (let i = 0; i < picked.length; i++) await uploadOne(picked[i], start + i);
+    let sent = 0;
+    for (let i = 0; i < picked.length; i++) if (await uploadOne(picked[i], start + i)) sent++;
     if (input.current) input.current.value = "";
-    toast(picked.length === 1 ? "Your file was sent to Brindavan." : `${picked.length} files were sent to Brindavan.`, "success");
-    onDone?.();
+    const failed = picked.length - sent;
+    if (sent) toast(sent === 1 ? "Your file was sent to Brindavan." : `${sent} files were sent to Brindavan.`, "success");
+    if (failed) toast(failed === 1 ? "One file could not be sent. Please try it again." : `${failed} files could not be sent. Please try them again.`);
+    if (sent) onDone?.();
   }
 
   return (
