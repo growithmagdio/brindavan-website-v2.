@@ -30,7 +30,7 @@ export async function POST(request: Request) {
   }
   await addAccess(email, company, `Added by ${user.email}`);
   await createLogin(email);
-  await sendPasswordEmail(email, `${new URL(request.url).origin}/portal/login`);
+  await sendPasswordEmail(email, `${new URL(request.url).origin}/portal/login`, { company, firstInvite: true });
   const row = (await accessRows(true)).find((r) => r.email === email && r.company === company);
   if (row) await updateAccess({ ...row, loginCreated: new Date().toISOString().slice(0, 10) });
   await logActivity({ email: user.email, role: "staff", action: "client added + invited", item: `${company} / ${email}`, ip: await requestIp() });

@@ -4,6 +4,8 @@ import { importX509, jwtVerify, decodeProtectedHeader, type JWTPayload } from "j
 import { PORTAL_CONFIG as C } from "@/lib/google/config";
 import { googleFetch } from "@/lib/google/token";
 import { clientAccess, type ClientAccess } from "@/lib/portal-access";
+import { sendMail } from "@/lib/google/mail";
+import { passwordEmail } from "@/lib/portal-email";
 
 const IDT = "https://identitytoolkit.googleapis.com/v1";
 
@@ -107,12 +109,9 @@ export async function setLoginDisabled(email: string, disabled: boolean) {
   if (existing) await idt("/accounts:update", { localId: existing.localId, disableUser: disabled });
 }
 
-/** Sends Firebase's "set your password" email. */
-export async function sendPasswordEmail(email: string, continueUrl: string) {
-  const res = await fetch(`${IDT}/accounts:sendOobCode?key=${encodeURIComponent(C.firebaseApiKey)}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ requestType: "PASSWORD_RESET", email, continueUrl }),
-  });
-  if (!res.ok) throw new Error(`Invite email failed: ${(await res.text()).slice(0, 200)}`);
+/** Creates a one-time "set password" link (Firebase does not send anything) and emails it from the company mailbox. */
+export async function sendPasswordEmail(email: string, continueUrl: string, opts: { company?: string; firstInvite?: boolean } = {}) {
+  const { oobLink } = await idt<{ oobLink: string }>("/accounts:sendOobCode", { requestType: "PASSWORD_RESET", email, returnOobLink: true, continueUrl });
+  const message = passwordEmail({ email, link: oobLink, company: opts.company, firstInvite: opts.firstInvite ?? true });
+  await sendMail({ to: email, ...message });
 }

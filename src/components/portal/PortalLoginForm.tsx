@@ -2,7 +2,7 @@
 
 import { useState, useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { GoogleAuthProvider, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut, type User } from "firebase/auth";
+import { GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup, signOut, type User } from "firebase/auth";
 import { Alert, buttonSizes, buttonStyles, fieldLabelStyles, inputStyles } from "@/components/dashboard/ui";
 import { authErrorCode, portalAuth } from "@/lib/firebase-client";
 import { DEMO_LOGIN } from "@/lib/portal-demo";
@@ -90,12 +90,12 @@ export function PortalLoginForm({ demoEnabled = false }: { demoEnabled?: boolean
         setError("Enter the email address linked to your portal account.");
         return;
       }
-      try {
-        await sendPasswordResetEmail(await portalAuth(), trimmed, { url: `${window.location.origin}/portal/login` });
-      } catch {
-        // Same answer either way.
-      }
-      setNotice("If that email has a portal account, we've sent a link to set a new password. Check your inbox and spam folder.");
+      await fetch("/api/portal/password-reset", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: trimmed }),
+      }).catch(() => null); // same answer either way
+      setNotice("If that email has a portal account, we've sent a link from contact@brindavanaccounts.com to set a new password.");
     });
   }
 

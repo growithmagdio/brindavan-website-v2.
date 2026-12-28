@@ -18,6 +18,8 @@ export const PORTAL_CONFIG = {
     .split(",")
     .map((email) => email.trim().toLowerCase())
     .filter(Boolean),
+  mailFrom: process.env.PORTAL_MAIL_FROM || "contact@brindavanaccounts.com",
+  mailFromName: "Brindavan Accounts",
   sessionCookie: "__session",
   sessionHours: 8,
   maxUploadBytes: 100 * 1024 * 1024,

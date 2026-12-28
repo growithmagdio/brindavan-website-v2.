@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     try {
       if (!done.has(row.email)) {
         await createLogin(row.email);
-        await sendPasswordEmail(row.email, continueUrl);
+        await sendPasswordEmail(row.email, continueUrl, { company: row.company, firstInvite: true });
         done.add(row.email);
       }
       await updateAccess({ ...row, loginCreated: new Date().toISOString().slice(0, 10) });
