@@ -47,6 +47,8 @@ export async function authorise(claims: FirebaseClaims): Promise<PortalUser | nu
     return claims.email_verified && C.staffEmails.includes(email) ? { kind: "staff", uid, email } : null;
   }
   if (provider === "password") {
+    // Only logins Brindavan created are marked verified, so a self-made account with a client's email gets nothing.
+    if (!claims.email_verified) return null;
     const access = await clientAccess(email);
     return access ? { kind: "client", uid, email, access } : null;
   }
@@ -88,14 +90,15 @@ export async function findLogin(email: string): Promise<{ localId: string; disab
 }
 
 export async function createLogin(email: string): Promise<string> {
-  const existing = await findLogin(email);
-  if (existing) {
-    if (existing.disabled) await idt("/accounts:update", { localId: existing.localId, disableUser: false });
-    return existing.localId;
-  }
   // A random password nobody knows; the client chooses their own from the invite email.
   const password = Buffer.from(crypto.getRandomValues(new Uint8Array(24))).toString("base64url");
-  const { localId } = await idt<{ localId: string }>("/accounts", { email, password, emailVerified: false });
+  const existing = await findLogin(email);
+  if (existing) {
+    // Reset anything someone else may have set on this email before Brindavan invited its owner.
+    await idt("/accounts:update", { localId: existing.localId, disableUser: false, emailVerified: true, password });
+    return existing.localId;
+  }
+  const { localId } = await idt<{ localId: string }>("/accounts", { email, password, emailVerified: true });
   return localId;
 }
 
