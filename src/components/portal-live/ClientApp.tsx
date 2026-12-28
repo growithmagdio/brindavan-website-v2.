@@ -35,15 +35,38 @@ function ClientInner({ company, email }: { company: string; email: string }) {
 
   const load = useCallback(async () => {
     try {
-      setSummary(await getJson<Summary>("/api/portal/summary"));
+      const next = await getJson<Summary>("/api/portal/summary");
+      // Drive's search can lag a few seconds behind a new upload; never drop files we just sent.
+      setSummary((prev) => {
+        if (!prev) return next;
+        const ids = new Set(next.uploads.map((u) => u.id));
+        const recent = prev.uploads.filter((u) => !ids.has(u.id) && Date.now() - new Date(u.modifiedTime).getTime() < 60_000);
+        return recent.length ? { ...next, uploadsCount: next.uploadsCount + recent.length, uploads: [...recent, ...next.uploads].slice(0, 20) } : next;
+      });
     } catch {
       /* the sections still work without the overview numbers */
     }
   }, []);
+  // Fresh numbers whenever the client opens the overview or Send Documents.
   useEffect(() => {
+    if (section !== "overview" && section !== "uploads") return;
     const t = setTimeout(() => void load(), 0);
     return () => clearTimeout(t);
-  }, [load]);
+  }, [load, section]);
+
+  // Show new uploads straight away, then re-check Drive once its search has caught up.
+  const uploaded = useCallback(
+    (sent: DriveItem[]) => {
+      setSummary((s) => {
+        if (!s) return s;
+        const known = new Set(s.uploads.map((u) => u.id));
+        const fresh = sent.filter((f) => !known.has(f.id));
+        return { ...s, uploadsCount: s.uploadsCount + fresh.length, uploads: [...fresh.reverse(), ...s.uploads].slice(0, 20) };
+      });
+      setTimeout(() => void load(), 4000);
+    },
+    [load],
+  );
 
   const openFolder = (id?: string) => {
     setStartFolder(id);
@@ -78,7 +101,7 @@ function ClientInner({ company, email }: { company: string; email: string }) {
           <FileBrowser key={startFolder || "root"} startFolder={startFolder} />
         </div>
       )}
-      {section === "uploads" && <Uploads summary={summary} reload={load} />}
+      {section === "uploads" && <Uploads summary={summary} onUploaded={uploaded} />}
       {section === "support" && <Support />}
       {section === "account" && <Account email={email} company={company} />}
     </Shell>
@@ -176,7 +199,7 @@ function Overview({ company, summary, go, openFolder }: { company: string; summa
   );
 }
 
-function Uploads({ summary, reload }: { summary: Summary | null; reload: () => void }) {
+function Uploads({ summary, onUploaded }: { summary: Summary | null; onUploaded: (sent: DriveItem[]) => void }) {
   return (
     <div className="space-y-5">
       <SectionHeader eyebrow="Send documents" title="Send files to Brindavan">
@@ -184,7 +207,7 @@ function Uploads({ summary, reload }: { summary: Summary | null; reload: () => v
       </SectionHeader>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <Panel className="p-5 sm:p-6">
-          <Uploader onDone={reload} />
+          <Uploader onDone={onUploaded} />
           <p className="mt-4 flex items-start gap-2 text-[12.5px] leading-5 text-[#64567A]">
             <PIcon name="lock" size={15} className="mt-0.5 shrink-0 text-[#7858C0]" /> Uploads are private to your company and Brindavan staff. Google Drive scans every file for viruses.
           </p>
