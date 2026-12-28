@@ -36,7 +36,7 @@ type Tab = "home" | "chat" | "faq";
 
 export function Assistant() {
   const pathname = usePathname();
-  if (pathname?.startsWith("/portal/admin") || pathname?.startsWith("/auth")) return null;
+  if (pathname?.startsWith("/auth")) return null;
   if (process.env.NEXT_PUBLIC_CHAT_PROVIDER === "voiceflow" && process.env.NEXT_PUBLIC_VOICEFLOW_PROJECT_ID) {
     return <VoiceflowLoader projectId={process.env.NEXT_PUBLIC_VOICEFLOW_PROJECT_ID} />;
   }
@@ -223,7 +223,11 @@ function AssistantWidget({ onPortal, portalDemo }: { onPortal: boolean; portalDe
       }
       if (action.startsWith("nav:")) {
         const id = action.slice(4);
-        if (window.location.pathname === "/portal/demo") window.location.hash = id;
+        const path = window.location.pathname;
+        if (path === "/portal/demo") window.location.hash = id;
+        else if (id === "compliance") router.push("/resources/compliance-dates");
+        else if (path === "/portal") window.location.hash = id;
+        else if (path === "/portal/admin") window.location.hash = id === "files" ? "companies" : "clients";
         else router.push(`/portal/demo#${id}`);
         return bot({ text: "Opened it for you. Anything else?" }, 400);
       }

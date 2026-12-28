@@ -5,5 +5,5 @@ export const metadata: Metadata = {
 };
 
 export default function PortalLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <div className="portal-root force-light min-h-dvh bg-canvas font-sans text-fg">{children}</div>;
+  return <div className="portal-root force-light min-h-dvh font-sans">{children}</div>;
 }

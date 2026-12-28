@@ -7,7 +7,6 @@ import { Icon, type IconName } from "@/components/dashboard/icons";
 import { PortalLoginForm } from "@/components/portal/PortalLoginForm";
 import { LOGO_SRC } from "@/lib/constants";
 import { currentUser } from "@/lib/portal-session";
-import { DEMO_LOGIN, isPortalDemoEnabled } from "@/lib/portal-demo";
 
 export const metadata: Metadata = {
   title: "Portal Login",
@@ -73,28 +72,8 @@ export default async function PortalLoginPage() {
         <div className="flex flex-1 items-center justify-center py-12 short:py-4">
           <div className="w-full max-w-sm">
             <Suspense>
-              <PortalLoginForm demoEnabled={isPortalDemoEnabled()} />
+              <PortalLoginForm />
             </Suspense>
-            {isPortalDemoEnabled() && (
-              <div className="mt-6 rounded-2xl bg-gradient-to-r from-[#F1EAFD] to-[#FBEAF8] p-4 ring-1 ring-[#EADFF8]">
-                <div className="flex items-center gap-3">
-                  <Image src="/media/portal/assistant-64.webp" alt="" width={40} height={40} className="h-10 w-10" />
-                  <span className="flex-1">
-                    <span className="block text-sm font-semibold text-[#22113D]">Preview login</span>
-                    <span className="block text-xs text-[#64567A]">Opens the portal with sample data</span>
-                  </span>
-                  <Link href="/portal/demo" className="focus-ring inline-flex items-center gap-1 rounded-lg text-xs font-semibold text-[#6747B3] hover:underline">
-                    Skip <Icon name="chevronRight" size={14} />
-                  </Link>
-                </div>
-                <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-xl bg-white/80 px-3 py-2 font-mono text-[12.5px] text-[#22113D]">
-                  <dt className="text-[#9D93B0]">Email</dt>
-                  <dd className="select-all">{DEMO_LOGIN.email}</dd>
-                  <dt className="text-[#9D93B0]">Password</dt>
-                  <dd className="select-all">{DEMO_LOGIN.password}</dd>
-                </dl>
-              </div>
-            )}
           </div>
         </div>
       </main>

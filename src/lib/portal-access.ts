@@ -8,7 +8,7 @@ import { appendRow, readRows, sheetId, writeRow } from "@/lib/google/sheets";
  * so staff can review or change it in Drive. Columns: Email | Company folder | Status | Login created | Notes
  */
 export const ACCESS_HEADER = ["Email", "Company folder", "Status", "Login created", "Notes"];
-const ACTIVITY_HEADER = ["Time (UTC)", "Email", "Role", "Action", "Item", "Item ID", "IP"];
+export const ACTIVITY_HEADER = ["Time (UTC)", "Email", "Role", "Action", "Item", "Item ID", "IP"];
 
 export type AccessRow = { row: number; email: string; company: string; status: string; loginCreated: string; notes: string };
 
