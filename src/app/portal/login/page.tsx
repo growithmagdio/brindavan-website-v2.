@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
 import { Icon, type IconName } from "@/components/dashboard/icons";
 import { PortalLoginForm } from "@/components/portal/PortalLoginForm";
 import { LOGO_SRC } from "@/lib/constants";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { currentUser } from "@/lib/portal-session";
 import { DEMO_LOGIN, isPortalDemoEnabled } from "@/lib/portal-demo";
 
 export const metadata: Metadata = {
@@ -14,19 +15,15 @@ export const metadata: Metadata = {
 };
 
 const ASSURANCES: { icon: IconName; title: string; body: string }[] = [
-  { icon: "lock", title: "Private by design", body: "Each client sees only their own company's files. Access is enforced in the database itself." },
-  { icon: "audit", title: "Every action recorded", body: "Uploads, downloads and requests are written to an audit trail your accountant can review." },
-  { icon: "calendar", title: "Deadlines in view", body: "ECI, Form C-S, Annual Return and GST dates are counted down on your dashboard." },
+  { icon: "lock", title: "Private by design", body: "Each client sees only their own company's files. Every request is checked on the server." },
+  { icon: "audit", title: "Every action recorded", body: "Uploads and downloads are written to an activity log your accountant can review." },
+  { icon: "upload", title: "Send files directly", body: "Upload documents straight into your company folder. No email attachments needed." },
 ];
 
 export default async function PortalLoginPage() {
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
+  const user = await currentUser();
   if (user) {
-    redirect("/portal");
+    redirect(user.kind === "staff" ? "/portal/admin" : "/portal");
   }
 
   return (
@@ -75,7 +72,9 @@ export default async function PortalLoginPage() {
         </div>
         <div className="flex flex-1 items-center justify-center py-12 short:py-4">
           <div className="w-full max-w-sm">
-            <PortalLoginForm demoEnabled={isPortalDemoEnabled()} />
+            <Suspense>
+              <PortalLoginForm demoEnabled={isPortalDemoEnabled()} />
+            </Suspense>
             {isPortalDemoEnabled() && (
               <div className="mt-6 rounded-2xl bg-gradient-to-r from-[#F1EAFD] to-[#FBEAF8] p-4 ring-1 ring-[#EADFF8]">
                 <div className="flex items-center gap-3">
