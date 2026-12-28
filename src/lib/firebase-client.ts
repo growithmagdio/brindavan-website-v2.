@@ -1,7 +1,7 @@
 "use client";
 
 import { getApp, getApps, initializeApp } from "firebase/app";
-import { getAuth, inMemoryPersistence, setPersistence } from "firebase/auth";
+import { getAuth, inMemoryPersistence, setPersistence, type Auth } from "firebase/auth";
 
 // Public web settings for the brindavan-portal-login Firebase project (these are not secrets).
 const firebaseConfig = {
@@ -11,10 +11,19 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "1:105209889525:web:9fd405849b582bc78ffbbc",
 };
 
-export function portalAuth() {
-  const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  // The browser keeps nothing: the server's httpOnly session cookie is the only sign-in record.
-  void setPersistence(auth, inMemoryPersistence);
-  return auth;
+let ready: Promise<Auth> | null = null;
+
+/** Firebase Auth that keeps nothing in the browser: the server's httpOnly session cookie is the only sign-in record. */
+export function portalAuth(): Promise<Auth> {
+  if (!ready) {
+    const auth = getAuth(getApps().length ? getApp() : initializeApp(firebaseConfig));
+    ready = setPersistence(auth, inMemoryPersistence).then(() => auth);
+  }
+  return ready;
+}
+
+/** Short readable reason for a Firebase error, e.g. "popup-blocked". */
+export function authErrorCode(error: unknown): string | null {
+  const code = (error as { code?: string })?.code;
+  return typeof code === "string" && code.startsWith("auth/") ? code.slice(5) : null;
 }

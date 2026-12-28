@@ -4,7 +4,7 @@ import { useState, useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { GoogleAuthProvider, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut, type User } from "firebase/auth";
 import { Alert, buttonSizes, buttonStyles, fieldLabelStyles, inputStyles } from "@/components/dashboard/ui";
-import { portalAuth } from "@/lib/firebase-client";
+import { authErrorCode, portalAuth } from "@/lib/firebase-client";
 import { DEMO_LOGIN } from "@/lib/portal-demo";
 
 async function startSession(user: User) {
@@ -14,7 +14,7 @@ async function startSession(user: User) {
     body: JSON.stringify({ idToken: await user.getIdToken(true) }),
   });
   const body = (await res.json().catch(() => ({}))) as { next?: string; error?: string };
-  await signOut(portalAuth()); // the httpOnly server session is all we keep
+  await signOut(await portalAuth()); // the httpOnly server session is all we keep
   if (!res.ok) throw new Error(body.error || "Sign-in failed");
   return body.next || "/portal";
 }
@@ -48,11 +48,11 @@ export function PortalLoginForm({ demoEnabled = false }: { demoEnabled?: boolean
         return;
       }
       try {
-        const { user } = await signInWithEmailAndPassword(portalAuth(), trimmed, password);
+        const { user } = await signInWithEmailAndPassword(await portalAuth(), trimmed, password);
         router.replace(await startSession(user));
         router.refresh();
       } catch (err) {
-        const message = err instanceof Error && !/auth\//.test(err.message) ? err.message : null;
+        const message = authErrorCode(err) ? null : err instanceof Error ? err.message : null;
         // One message for wrong passwords and unknown emails, so the form never reveals who has an account.
         setError(message || "That email and password don't match an active portal account. Check them and try again, or reset your password.");
       }
@@ -65,12 +65,18 @@ export function PortalLoginForm({ demoEnabled = false }: { demoEnabled?: boolean
       try {
         const provider = new GoogleAuthProvider();
         provider.setCustomParameters({ hd: "brindavanaccounts.com", prompt: "select_account" });
-        const { user } = await signInWithPopup(portalAuth(), provider);
+        const { user } = await signInWithPopup(await portalAuth(), provider);
         router.replace(await startSession(user));
         router.refresh();
       } catch (err) {
-        const message = err instanceof Error && !/auth\//.test(err.message) ? err.message : null;
-        setError(message || "Google sign-in was cancelled or blocked. Allow pop-ups for this site and try again.");
+        const code = authErrorCode(err);
+        if (!code) {
+          setError(err instanceof Error ? err.message : "Sign-in failed");
+        } else if (code === "popup-blocked" || code === "popup-closed-by-user" || code === "cancelled-popup-request") {
+          setError("The Google sign-in window was blocked or closed. Allow pop-ups for this site (icon at the right of the address bar) and try again.");
+        } else {
+          setError(`Google sign-in failed (${code}). Please send this message to your IT contact.`);
+        }
       }
     });
   }
@@ -85,7 +91,7 @@ export function PortalLoginForm({ demoEnabled = false }: { demoEnabled?: boolean
         return;
       }
       try {
-        await sendPasswordResetEmail(portalAuth(), trimmed, { url: `${window.location.origin}/portal/login` });
+        await sendPasswordResetEmail(await portalAuth(), trimmed, { url: `${window.location.origin}/portal/login` });
       } catch {
         // Same answer either way.
       }
