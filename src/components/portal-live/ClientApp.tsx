@@ -6,7 +6,7 @@ import { PIcon, type PIconName } from "@/components/client-portal/icons";
 import { FileBadge, Panel, SectionHeader, ToastProvider, btn, formatDate, openAssistant, useToast } from "@/components/client-portal/ui";
 import { CONTACT_PAGE_DETAILS } from "@/lib/contact";
 import { FileBrowser, Uploader, downloadHref, ext, getJson, size, type DriveItem } from "./Files";
-import { Shell, StatCard, greeting, signOut, useSection, type NavItem } from "./Shell";
+import { Shell, StatCard, signOut, useGreeting, useSection, type NavItem } from "./Shell";
 
 const IDS = ["overview", "files", "uploads", "support", "account"] as const;
 type Section = (typeof IDS)[number];
@@ -109,6 +109,7 @@ function ClientInner({ company, email }: { company: string; email: string }) {
 }
 
 function Overview({ company, summary, go, openFolder }: { company: string; summary: Summary | null; go: (s: Section) => void; openFolder: (id?: string) => void }) {
+  const hello = useGreeting();
   const month = new Intl.DateTimeFormat("en-SG", { month: "long", year: "numeric", timeZone: "Asia/Singapore" }).format(new Date());
   const last = summary?.uploads[0];
   const stats: { label: string; value: string; note: string; icon: PIconName; onClick: () => void }[] = [
@@ -126,7 +127,7 @@ function Overview({ company, summary, go, openFolder }: { company: string; summa
         <div className="relative max-w-[580px] px-6 py-8 sm:px-9 sm:py-10">
           <p className="eyebrow !text-[13px]">{month}</p>
           <h1 className="mt-3 text-[clamp(1.9rem,3.4vw,3rem)] font-medium leading-[1.02] tracking-[-0.015em] text-[#22113D]">
-            {greeting()}, <span className="text-gradient-brand">welcome back</span>
+            {hello}, <span className="text-gradient-brand">welcome back</span>
           </h1>
           <p className="mt-3 text-[15.5px] leading-[1.55] text-[#4B3F63]">
             Everything for <strong className="font-semibold text-[#22113D]">{company}</strong> in one secure place: your company documents and the files you send to Brindavan.

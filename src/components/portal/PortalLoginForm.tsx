@@ -2,6 +2,7 @@
 
 import { useState, useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { staffMember } from "@/lib/portal-staff";
 import { GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup, signOut, type User } from "firebase/auth";
 import { Alert, buttonSizes, buttonStyles, fieldLabelStyles, inputStyles } from "@/components/dashboard/ui";
 import { authErrorCode, portalAuth } from "@/lib/firebase-client";
@@ -65,7 +66,13 @@ export function PortalLoginForm({ demoEnabled = false }: { demoEnabled?: boolean
       try {
         const provider = new GoogleAuthProvider();
         provider.setCustomParameters({ hd: "brindavanaccounts.com", prompt: "select_account" });
-        const { user } = await signInWithPopup(await portalAuth(), provider);
+        const auth = await portalAuth();
+        const { user } = await signInWithPopup(auth, provider);
+        if (!staffMember(user.email)) {
+          await signOut(auth);
+          setError("This Google account can't open the staff portal. Only Brindavan staff (ceo@, contact@ and it@brindavanaccounts.com) can sign in here.");
+          return;
+        }
         router.replace(await startSession(user));
         router.refresh();
       } catch (err) {

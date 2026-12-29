@@ -4,8 +4,9 @@ import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { PIcon, type PIconName } from "@/components/client-portal/icons";
 import { Badge, Modal, Panel, SectionHeader, ToastProvider, btn, inputCls, useToast } from "@/components/client-portal/ui";
+import { staffMember } from "@/lib/portal-staff";
 import { FileBrowser, getJson } from "./Files";
-import { Shell, StatCard, greeting, useSection, type NavItem } from "./Shell";
+import { Shell, StatCard, useGreeting, useSection, type NavItem } from "./Shell";
 
 const IDS = ["overview", "clients", "companies", "activity"] as const;
 type Section = (typeof IDS)[number];
@@ -14,7 +15,6 @@ type Access = { companies: string[]; rows: Row[] };
 type Activity = { rows: { time: string; email: string; role: string; action: string; item: string }[]; links: { activity: string; access: string; drive: string } };
 
 const TITLES: Record<Section, string> = { overview: "Overview", clients: "Client Access", companies: "Company Files", activity: "Activity Log" };
-const STAFF_NAMES: Record<string, string> = { "ceo@brindavanaccounts.com": "Jayasri", "contact@brindavanaccounts.com": "Mazu", "it@brindavanaccounts.com": "IT" };
 
 export function StaffApp({ email }: { email: string }) {
   return (
@@ -68,7 +68,8 @@ function StaffInner({ email }: { email: string }) {
     };
   }, [access]);
 
-  const name = STAFF_NAMES[email] ?? email.split("@")[0];
+  const me = staffMember(email);
+  const name = me?.greet ?? "Brindavan staff";
   const nav: NavItem<Section>[] = [
     { id: "overview", label: "Overview", icon: "home", group: "Workspace" },
     { id: "clients", label: "Client Access", icon: "user", group: "Workspace", badge: stats.active || undefined },
@@ -90,7 +91,7 @@ function StaffInner({ email }: { email: string }) {
       go={go}
       title={TITLES[section]}
       card={{ title: "Brindavan Accounts", subtitle: email, chip: "Staff · Google sign-in" }}
-      user={{ name: STAFF_NAMES[email] ? `${STAFF_NAMES[email]}` : email, role: "Brindavan staff" }}
+      user={{ name: me?.greet ?? email, role: me?.role ?? "Brindavan staff" }}
     >
       {section === "overview" && <Overview name={name} stats={stats} activity={activity} go={go} />}
       {section === "clients" && <Clients access={access} reload={loadAccess} openCompany={openCompany} />}
@@ -106,6 +107,7 @@ function when(iso: string) {
 }
 
 function Overview({ name, stats, activity, go }: { name: string; stats: { companies: number; active: number; invited: number; pending: number; former: number }; activity: Activity | null; go: (s: Section) => void }) {
+  const hello = useGreeting();
   const cards: { label: string; value: string; note: string; icon: PIconName; onClick: () => void }[] = [
     { label: "Active companies", value: String(stats.companies), note: "folders in the Shared Drive", icon: "folder", onClick: () => go("companies") },
     { label: "Client logins", value: String(stats.active), note: `${stats.invited} invited`, icon: "user", onClick: () => go("clients") },
@@ -120,7 +122,7 @@ function Overview({ name, stats, activity, go }: { name: string; stats: { compan
         <div className="relative max-w-[600px] px-6 py-8 sm:px-9 sm:py-10">
           <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#E5B8F2]">Staff portal</p>
           <h1 className="mt-3 text-[clamp(1.9rem,3.4vw,3rem)] font-medium leading-[1.02] tracking-[-0.015em]">
-            {greeting()}, <span className="text-[#E9C8F7]">{name}</span>
+            {hello}, <span className="text-[#E9C8F7]">{name}</span>
           </h1>
           <p className="mt-3 text-[15.5px] leading-[1.55] text-white/75">Manage which clients can sign in, look at any company&apos;s files, and see everything that happened in the portal.</p>
           <div className="mt-6 flex flex-wrap gap-2.5">

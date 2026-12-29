@@ -202,9 +202,20 @@ export function Shell<S extends string>({ areaLabel, nav, groups, section, go, t
   );
 }
 
-export function greeting() {
-  const h = Number(new Intl.DateTimeFormat("en-SG", { hour: "numeric", hour12: false, timeZone: "Asia/Singapore" }).format(new Date()));
+/** Greeting by Singapore time (SGT), whatever the viewer's own time zone: morning before 12, afternoon 12–6 pm, evening after 6 pm. */
+export function greeting(now = new Date()) {
+  const h = Number(new Intl.DateTimeFormat("en-SG", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Singapore" }).format(now)) % 24;
   return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+}
+
+/** Same greeting, re-checked every minute so it changes by itself while the page stays open. */
+export function useGreeting() {
+  const [text, setText] = useState(() => greeting());
+  useEffect(() => {
+    const t = setInterval(() => setText(greeting()), 60_000);
+    return () => clearInterval(t);
+  }, []);
+  return text;
 }
 
 export function StatCard({ label, value, note, icon, onClick }: { label: string; value: string; note: string; icon: PIconName; onClick?: () => void }) {

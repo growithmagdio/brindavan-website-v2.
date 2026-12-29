@@ -21,7 +21,15 @@ export async function POST(request: Request) {
   const user = claims ? await authorise(claims) : null;
   if (!user) {
     await logActivity({ email: claims?.email || "unknown", role: "-", action: "login refused", ip: await requestIp() });
-    return json({ error: "This account does not have portal access. Please contact Brindavan." }, 403);
+    const google = claims?.firebase?.sign_in_provider === "google.com";
+    return json(
+      {
+        error: google
+          ? "This Google account can't open the staff portal. Only Brindavan staff (ceo@, contact@ and it@brindavanaccounts.com) can sign in here."
+          : "This account does not have portal access. Please contact Brindavan.",
+      },
+      403,
+    );
   }
   (await cookies()).set(C.sessionCookie, session, {
     httpOnly: true,

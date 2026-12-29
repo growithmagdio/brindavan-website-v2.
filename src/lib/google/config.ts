@@ -1,4 +1,5 @@
 import "server-only";
+import { STAFF } from "@/lib/portal-staff";
 
 /** Settings for the Google Drive client portal. None of these are secrets. */
 export const PORTAL_CONFIG = {
@@ -14,10 +15,7 @@ export const PORTAL_CONFIG = {
   uploadsFolder: "Client Uploads",
   accessSheetName: "_Portal access",
   activitySheetName: "_Portal activity log",
-  staffEmails: (process.env.PORTAL_STAFF_EMAILS || "ceo@brindavanaccounts.com,contact@brindavanaccounts.com,it@brindavanaccounts.com")
-    .split(",")
-    .map((email) => email.trim().toLowerCase())
-    .filter(Boolean),
+  staffEmails: STAFF.map((s) => s.email) as string[],
   mailFrom: process.env.PORTAL_MAIL_FROM || "contact@brindavanaccounts.com",
   mailFromName: "Brindavan Accounts",
   sessionCookie: "__session",

@@ -1,6 +1,7 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
 import { importX509, jwtVerify, decodeProtectedHeader, type JWTPayload } from "jose";
+import { staffMember } from "@/lib/portal-staff";
 import { PORTAL_CONFIG as C } from "@/lib/google/config";
 import { googleFetch } from "@/lib/google/token";
 import { clientAccess, type ClientAccess } from "@/lib/portal-access";
@@ -46,7 +47,8 @@ export async function authorise(claims: FirebaseClaims): Promise<PortalUser | nu
   if (!email || !uid) return null;
   const provider = claims.firebase?.sign_in_provider;
   if (provider === "google.com") {
-    return claims.email_verified && C.staffEmails.includes(email) ? { kind: "staff", uid, email } : null;
+    // Staff only: one of the 3 fixed Brindavan Google accounts, verified by Google.
+    return claims.email_verified && staffMember(email) && C.staffEmails.includes(email) ? { kind: "staff", uid, email } : null;
   }
   if (provider === "password") {
     // Only logins Brindavan created are marked verified, so a self-made account with a client's email gets nothing.
